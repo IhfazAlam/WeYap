@@ -470,6 +470,7 @@ const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 const loginButton = loginForm.querySelector(".login-btn");
 
+
 loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
@@ -489,33 +490,59 @@ loginForm.addEventListener("submit", async (e) => {
     loginButton.textContent = "Logging in...";
 
     try {
-        // Call the username-login Edge Function
-        const { data, error } = await supabaseClient.functions.invoke(
-            "username-login",
-            {
-                body: {
-                    identifier: identifier,
-                    password: password
+        const { data, error } =
+            await supabaseClient.functions.invoke(
+                "username-login",
+                {
+                    body: {
+                        identifier,
+                        password
+                    }
                 }
+            );
+
+        // Extract the actual Edge Function error
+        if (error) {
+            let serverError = null;
+
+            if (error.context instanceof Response) {
+                serverError = await error.context
+                    .clone()
+                    .json()
+                    .catch(() => null);
             }
-        );
 
-        if (error) throw error;
+            console.error("Edge Function error:", {
+                message: error.message,
+                serverResponse: serverError
+            });
 
-        if (!data || !data.access_token || !data.refresh_token) {
             throw new Error(
-                data?.error || "Invalid username/email or password."
+                serverError?.detail ||
+                serverError?.error ||
+                error.message ||
+                "Login failed."
             );
         }
 
-        // Save the authenticated session
+        if (!data?.access_token || !data?.refresh_token) {
+            throw new Error(
+                data?.detail ||
+                data?.error ||
+                "The server did not return a valid login session."
+            );
+        }
+
+        // Save authenticated session
         const { error: sessionError } =
             await supabaseClient.auth.setSession({
                 access_token: data.access_token,
                 refresh_token: data.refresh_token
             });
 
-        if (sessionError) throw sessionError;
+        if (sessionError) {
+            throw sessionError;
+        }
 
         loginMessage.style.color = "#526b4e";
         loginMessage.textContent =
@@ -523,33 +550,18 @@ loginForm.addEventListener("submit", async (e) => {
 
         window.location.href = "/channels/@me";
 
-    
-} catch (error) {
-    console.error("Login error:", error);
-    if (error.context instanceof Response) {
-    const result = await error.context.clone().json();
-    console.log("LOGIN DEBUG:", result);
-}
+    } catch (error) {
+        console.error("Login failed:", error);
 
-    let errorMessage = error.message;
+        loginMessage.style.color = "#c0392b";
+        loginMessage.textContent =
+            error.message || "Login failed. Please try again.";
 
-    if (error.context instanceof Response) {
-        const response = await error.context.clone().json().catch(() => null);
-
-        if (response?.error) {
-            errorMessage = response.error;
-        }
+        loginButton.disabled = false;
+        loginButton.textContent = "Log In";
     }
-
-    loginMessage.style.color = "#c0392b";
-    loginMessage.textContent =
-        errorMessage || "Login failed. Please try again.";
-
-    loginButton.disabled = false;
-    loginButton.textContent = "Log In";
-}
-
 });
+
 
 
 
