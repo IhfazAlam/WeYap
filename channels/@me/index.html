@@ -1,0 +1,4838 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeYap</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@1/index.js"></script>
+<script src="../../supabase.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #18241e;
+    --sidebar: #202e25;
+    --panel: #26352b;
+    --cream: #f5f3e9;
+    --sage: #a7b99b;
+    --green: #71876b;
+    --muted: #89978a;
+    --border: rgba(245,243,233,.09);
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: Arial, sans-serif;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* APP */
+
+.app {
+    height: 100vh;
+    display: flex;
+    visibility: hidden;
+}
+
+/* SERVER RAIL */
+
+.server-rail {
+    width: 72px;
+    min-width: 72px;
+    background: #142019;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 12px;
+}
+
+.rail-button {
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 16px;
+    background: var(--sidebar);
+    color: var(--sage);
+    font-size: 22px;
+    transition: .2s;
+}
+
+.rail-button:hover,
+.rail-button.active {
+    background: var(--sage);
+    color: var(--bg);
+    border-radius: 13px;
+}
+
+.rail-divider {
+    width: 30px;
+    height: 1px;
+    background: var(--border);
+    margin: 3px 0;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 270px;
+    position: relative;
+    min-width: 270px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.search-area {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.search-box {
+    height: 40px;
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--cream);
+    padding: 0 12px;
+    outline: none;
+    font-size: 13px;
+}
+
+.search-box::placeholder {
+    color: var(--muted);
+}
+
+.search-box:focus {
+    border-color: var(--sage);
+}
+
+.nav-list {
+    padding: 8px;
+}
+
+.nav-item {
+    width: 100%;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 13px;
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 14px;
+    margin-bottom: 3px;
+    transition: .18s;
+}
+
+.nav-item .nav-icon {
+    width: 22px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.nav-item:hover {
+    background: rgba(245,243,233,.06);
+    color: var(--cream);
+}
+
+.nav-item.active {
+    background: rgba(167,185,155,.17);
+    color: var(--cream);
+}
+
+.nav-item.active .nav-icon {
+    color: var(--sage);
+}
+
+.dm-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 15px 10px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.add-dm {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 21px;
+    padding: 0 3px;
+}
+
+.add-dm:hover {
+    color: var(--cream);
+}
+
+.dm-empty {
+    padding: 28px 18px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.dm-empty .empty-icon {
+    font-size: 27px;
+    color: var(--green);
+    margin-bottom: 12px;
+}
+
+.dm-empty h3 {
+    font-size: 13px;
+    color: var(--cream);
+    margin-bottom: 7px;
+}
+
+.dm-empty p {
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* ACCOUNT */
+
+.account-panel {
+    margin-top: auto;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--cream);
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.account-details {
+    min-width: 0;
+    flex: 1;
+}
+
+.account-details h4 {
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.account-details p {
+    color: var(--sage);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.settings-button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 19px;
+    padding: 5px;
+}
+
+.settings-button:hover {
+    color: var(--cream);
+}
+
+/* MAIN */
+
+.main-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    height: 59px;
+    min-height: 59px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.page-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.page-title span {
+    color: var(--sage);
+    font-size: 19px;
+}
+
+.top-actions {
+    display: flex;
+    gap: 17px;
+}
+
+.top-action {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 19px;
+}
+
+.top-action:hover {
+    color: var(--cream);
+}
+
+/* TABS */
+
+.friends-tabs {
+    min-height: 59px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 23px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+}
+
+.tab {
+    height: 38px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.tab:hover {
+    background: rgba(245,243,233,.06);
+    color: var(--cream);
+}
+
+.tab.active {
+    background: var(--panel);
+    color: var(--cream);
+}
+
+.add-friend {
+    background: var(--sage);
+    color: var(--bg);
+    font-weight: bold;
+}
+
+.add-friend:hover {
+    background: #b9c9ae;
+    color: var(--bg);
+}
+
+.tab-divider {
+    color: var(--muted);
+}
+
+/* WORKSPACE */
+
+.workspace {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+}
+
+.center-content {
+    flex: 1;
+    min-width: 0;
+    padding: 20px 25px;
+    overflow-y: auto;
+}
+
+.friend-search {
+    width: 100%;
+    height: 45px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--cream);
+    border-radius: 9px;
+    padding: 0 15px;
+    outline: none;
+    font-size: 14px;
+}
+
+.friend-search::placeholder {
+    color: var(--muted);
+}
+
+.friend-search:focus {
+    border-color: var(--sage);
+}
+
+.list-heading {
+    margin-top: 31px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--sage);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: .4px;
+}
+
+/* EMPTY STATE */
+
+.empty-friends {
+    min-height: 260px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 30px;
+}
+
+.empty-friends .empty-icon {
+    width: 70px;
+    height: 70px;
+    background: var(--sidebar);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    color: var(--sage);
+    font-size: 29px;
+    margin-bottom: 20px;
+}
+
+.empty-friends h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.empty-friends p {
+    max-width: 300px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* FRIEND RESULTS */
+
+.friend-results {
+    width: 100%;
+    margin-top: 14px;
+}
+
+.user-result,
+.friend-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 58px;
+    padding: 10px 14px;
+    margin-bottom: 4px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    gap: 12px;
+    transition: background 0.18s ease;
+}
+
+.friend-row:hover {
+    background: var(--sidebar);
+    border-color: var(--border);
+}
+
+.user-result-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
+}
+
+.user-result-info > span:first-of-type {
+    display: none;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.friend-row:hover .user-result-info > span:first-of-type {
+    display: block;
+}
+
+.user-result-info strong {
+    color: var(--cream);
+    font-size: 14px;
+}
+
+.user-result-info span {
+    color: var(--sage);
+    font-size: 13px;
+}
+
+.user-result-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+
+    padding: 0;
+    background: var(--sage);
+    color: var(--bg);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+}
+
+.user-result-action svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.user-result-action::after {
+    content: none;
+}
+
+.friend-row:hover .user-result-action,
+.user-result-action:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.user-result-action:hover {
+    background: var(--cream);
+}
+
+.user-result-action:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.friend-message {
+    color: var(--sage);
+    font-size: 12px;
+}
+
+.request-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.request-actions button:last-child {
+    background: #596b58;
+    color: var(--cream);
+}
+
+/* ACTIVE NOW */
+
+.active-panel {
+    width: 285px;
+    min-width: 245px;
+    border-left: 1px solid var(--border);
+    padding: 22px 18px;
+}
+
+.active-panel h2 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.active-empty {
+    background: var(--sidebar);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px 17px;
+    text-align: center;
+}
+
+.active-empty .empty-icon {
+    color: var(--sage);
+    font-size: 29px;
+    margin-bottom: 13px;
+}
+
+.active-empty h3 {
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.active-empty p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* OTHER PAGES */
+
+.simple-page {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.simple-page-inner {
+    max-width: 350px;
+}
+
+.simple-page .big-icon {
+    font-size: 45px;
+    color: var(--sage);
+    margin-bottom: 18px;
+}
+
+.simple-page h2 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.simple-page p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* NOTICE */
+
+.notice {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%) translateY(15px);
+    opacity: 0;
+    pointer-events: none;
+    background: var(--cream);
+    color: var(--bg);
+    padding: 12px 19px;
+    border-radius: 9px;
+    font-size: 12px;
+    transition: .2s;
+    z-index: 200;
+}
+
+.notice.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .active-panel {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .server-rail {
+        display: none;
+    }
+
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .topbar {
+        padding: 0 14px;
+    }
+
+    .friends-tabs {
+        padding: 0 12px;
+    }
+
+    .center-content {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 430px) {
+    .sidebar {
+        display: none;
+    }
+}
+
+/* DIRECT MESSAGES */
+
+.dm-section {
+    margin-top: 24px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.section-title button {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.dm-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dm-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px;
+    border-radius: 7px;
+    cursor: pointer;
+    color: var(--cream);
+    transition: background .15s;
+}
+
+.dm-item:hover {
+    background: rgba(245,243,233,.07);
+}
+
+.dm-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+}
+
+.dm-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.dm-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dm-last {
+    font-size: 12px;
+    color: var(--muted);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    margin-top: 3px;
+}
+
+.dm-empty {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 8px;
+}
+
+/* CHAT PAGE */
+
+.chat-page {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    position: relative;
+    flex-direction: column;
+    background: var(--bg);
+}
+
+.chat-header {
+    height: 65px;
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.chat-header h3 {
+    font-size: 14px;
+}
+
+.chat-header p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.chat-back {
+    border: none;
+    background: transparent;
+    color: var(--sage);
+    font-size: 23px;
+    margin-right: 5px;
+}
+
+.message-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.chat-empty {
+    color: var(--muted);
+    text-align: center;
+    margin: auto;
+    font-size: 13px;
+}
+
+.message {
+    max-width: 70%;
+    width: fit-content;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--sidebar);
+    overflow-wrap: anywhere;
+}
+
+.message.mine {
+    align-self: flex-end;
+    background: var(--green);
+    color: white;
+}
+
+.message.theirs {
+    align-self: flex-start;
+}
+
+.message-time {
+    display: block;
+    font-size: 10px;
+    opacity: .65;
+    margin-top: 6px;
+}
+
+.message-form {
+    display: flex;
+    gap: 10px;
+    padding: 15px 20px;
+    border-top: 1px solid var(--border);
+}
+
+.message-form input {
+    flex: 1;
+    min-width: 0;
+    height: 43px;
+    background: var(--sidebar);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--cream);
+    padding: 0 13px;
+    outline: none;
+}
+
+.message-form input:focus {
+    border-color: var(--sage);
+}
+
+.message-form button {
+    padding: 0 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--sage);
+    color: var(--bg);
+    font-weight: bold;
+}
+
+.message-form button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* MESSAGE ACTIONS */
+
+.message-actions {
+    display: flex;
+    gap: 7px;
+    margin-top: 7px;
+    flex-wrap: wrap;
+}
+
+.message-actions button {
+    background: #71876b30;
+    border: 1px solid #71876b66;
+    color: #a7b99b;
+    padding: 5px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.message-actions button:hover {
+    background: #71876b66;
+    color: #f5f3e9;
+}
+
+.edited-label {
+    display: block;
+    font-size: 10px;
+    opacity: .6;
+    margin-top: 4px;
+}
+
+.edit-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.edit-input {
+    flex: 1;
+    min-width: 150px;
+    background: #18241e;
+    color: #f5f3e9;
+    border: 1px solid #71876b;
+    border-radius: 7px;
+    padding: 10px;
+    outline: none;
+    font-size: 14px;
+}
+
+.edit-input:focus {
+    border-color: #a7b99b;
+}
+
+.edit-form button {
+    border: none;
+    border-radius: 6px;
+    padding: 9px 13px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.edit-form button[type="submit"] {
+    background: #a7b99b;
+    color: #18241e;
+}
+
+.edit-form button[type="button"] {
+    background: #344438;
+    color: #f5f3e9;
+}
+
+.edit-form button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* REACTIONS */
+
+.message-reactions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+}
+
+.reaction-chip {
+    background: #71876b30;
+    border: 1px solid #71876b66;
+    color: #f5f3e9;
+    padding: 4px 9px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.reaction-chip.active {
+    border-color: #a7b99b;
+    background: #a7b99b35;
+}
+
+/* FULL EMOJI PICKER */
+
+.emoji-picker {
+    display: none;
+    position: absolute;
+    right: 20px;
+    bottom: 75px;
+    width: 350px;
+    height: 400px;
+    max-width: calc(100% - 30px);
+    background: #202e25;
+    border: 1px solid #71876b;
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 100;
+    box-shadow: 0 8px 25px #0008;
+}
+
+.emoji-picker.show {
+    display: block;
+}
+
+emoji-picker {
+    width: 100%;
+    height: 100%;
+    --background: #202e25;
+    --border-color: #71876b;
+    --input-border-color: #71876b;
+    --input-font-color: #f5f3e9;
+    --input-placeholder-color: #89978a;
+    --emoji-padding: 7px;
+    --emoji-size: 22px;
+    --num-columns: 8;
+}
+
+@media (max-width: 500px) {
+    .emoji-picker {
+        width: calc(100% - 20px);
+        right: 10px;
+        height: 350px;
+    }
+
+    .message {
+        max-width: 90%;
+    }
+}
+
+/* REPLY PREVIEW ABOVE INPUT */
+
+.reply-preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    margin: 0 16px 8px;
+    background: #24352a;
+    border-left: 3px solid #a7b99b;
+    border-radius: 8px;
+}
+
+.reply-preview-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+#replyingToName {
+    color: #a7b99b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#replyingToText {
+    color: #f5f3e9;
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.reply-preview button {
+    background: transparent;
+    border: none;
+    color: #f5f3e9;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* REPLY PREVIEW INSIDE A MESSAGE */
+
+.reply-message {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 7px 10px;
+    margin-bottom: 9px;
+    background: rgba(167, 185, 155, 0.12);
+    border-left: 3px solid var(--sage);
+    border-radius: 5px;
+    cursor: pointer;
+    min-width: 0;
+}
+
+.reply-message:hover {
+    background: rgba(167, 185, 155, 0.2);
+}
+
+.reply-message-name {
+    color: var(--sage);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.reply-message-text {
+    font-size: 12px;
+    opacity: .8;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.message-highlight {
+    outline: 2px solid var(--sage);
+    border-radius: 12px;
+}
+
+.typing-indicator {
+    min-height: 20px;
+    padding: 2px 16px;
+    font-size: 12px;
+    color: var(--sage);
+    opacity: 0.85;
+}
+
+.typing-indicator:empty {
+    display: none;
+}
+
+.online-status {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-left: 6px;
+    vertical-align: middle;
+    background: #718076;
+}
+
+.online-status.is-online {
+    background: #43b581;
+}
+
+.online-status.is-offline {
+    background: #718076;
+}
+
+.account-status-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 3px 0;
+}
+
+.account-status-button:hover {
+    color: var(--primary);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #43b581;
+}
+
+.status-editor {
+    display: none;
+    position: absolute;
+    bottom: 75px;
+    left: 12px;
+    width: 260px;
+    padding: 16px;
+    background: #26352b;
+    border: 1px solid rgba(245, 243, 233, 0.12);
+    border-radius: 10px;
+    z-index: 1000;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+.status-editor.show {
+    display: block;
+}
+
+.status-editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.status-editor-header h3 {
+    color: #f5f3e9;
+    font-size: 16px;
+}
+
+.status-editor-header button {
+    background: none;
+    border: none;
+    color: #f5f3e9;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.status-editor label {
+    display: block;
+    color: #a7b99b;
+    font-size: 10px;
+    font-weight: bold;
+    margin: 12px 0 7px;
+}
+
+.status-editor input,
+.status-editor select {
+    width: 100%;
+    padding: 10px;
+    background: #18241e;
+    color: #f5f3e9;
+    border: 1px solid rgba(245, 243, 233, 0.12);
+    border-radius: 6px;
+    outline: none;
+}
+
+.status-editor-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.status-editor-actions button {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #71876b;
+    color: #f5f3e9;
+}
+
+.bottom-custom-status {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 3px;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.friend-custom-status {
+    display: block;
+    color: var(--sage);
+    font-size: 12px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.friend-availability {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.friend-menu-container {
+    position: relative;
+}
+
+.friend-menu-button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--primary);
+    font-size: 23px;
+    cursor: pointer;
+    opacity: 0;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.friend-row:hover .friend-menu-button {
+    opacity: 1;
+}
+
+.friend-menu-button:hover {
+    background: rgba(167, 185, 155, 0.15);
+}
+
+.friend-menu {
+    position: fixed;
+    width: 190px;
+    padding: 6px;
+    background: #111713;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    z-index: 99999;
+    display: none;
+}
+
+.friend-menu button {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.friend-menu button:hover {
+    background: rgba(167, 185, 155, 0.12);
+}
+
+.friend-menu .remove-friend-option {
+    color: #ed4245;
+}
+
+.friend-menu button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.friend-menu button svg {
+    flex-shrink: 0;
+}
+
+.user-result-action svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+}
+
+.status-dropdown {
+    position: relative;
+    width: 100%;
+}
+
+.status-dropdown-menu {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    top: auto;
+    left: 0;
+    width: 100%;
+    padding: 5px;
+    background: #202e25;
+    border: 1px solid rgba(245,243,233,.12);
+    border-radius: 8px;
+    z-index: 99999;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.status-dropdown-menu.show {
+    display: block;
+}
+
+/* STATUS DROPDOWN FIX */
+
+#userStatusSelect[hidden] {
+    display: none !important;
+}
+
+.status-dropdown {
+    position: relative;
+    width: 100%;
+}
+
+.status-dropdown-trigger {
+    width: 100%;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    background: #202e25;
+    color: #f5f3e9;
+    border: 1px solid rgba(245,243,233,.12);
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.status-dropdown-trigger > svg {
+    width: 16px !important;
+    height: 16px !important;
+    margin-left: auto;
+}
+
+.status-dropdown-trigger #selectedStatusIcon svg {
+    width: 20px !important;
+    height: 20px !important;
+    display: block;
+}
+
+.status-dropdown-menu {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    top: auto;
+    left: 0;
+    right: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px;
+    background: #202e25;
+    border: 1px solid rgba(245,243,233,.12);
+    border-radius: 8px;
+    z-index: 999999;
+    max-height: 190px;
+    overflow-y: auto;
+}
+
+.status-dropdown-menu.show {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px;
+}
+
+.status-dropdown-menu button {
+    width: 100% !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 11px !important;
+    padding: 0 10px !important;
+    margin: 0 !important;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    color: #f5f3e9;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.status-dropdown-menu button:hover {
+    background: #304536;
+}
+
+.status-dropdown-menu button svg {
+    display: block !important;
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+    min-height: 20px !important;
+    max-height: 20px !important;
+    flex-shrink: 0 !important;
+}
+
+.status-dropdown-menu button span {
+    display: inline;
+    font-size: 14px;
+}
+
+.friend-avatar {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background: #71876b;
+    color: #f5f3e9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.avatar-status-indicator {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 50%;
+    background: #18241e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-status-indicator svg {
+    width: 12px;
+    height: 12px;
+    display: block;
+}
+
+.avatar {
+    position: relative;
+}
+
+.avatar-status-indicator {
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    right: -3px;
+    bottom: -3px;
+    background: var(--panel, #26352b);
+    border: 3px solid var(--panel, #26352b);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: content-box;
+}
+
+.avatar-status-indicator svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.user-result-info {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 12px;
+}
+
+.user-result-info strong {
+    margin: 0;
+}
+
+.user-result-info > span {
+    margin: 0;
+}
+
+.dm-avatar {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.dm-avatar .avatar-status-indicator {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    right: -3px;
+    bottom: -3px;
+    background: var(--panel, #26352b);
+    border: 2px solid var(--panel, #26352b);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: content-box;
+}
+
+.dm-avatar .avatar-status-indicator svg {
+    width: 100%;
+    height: 100%;
+}
+
+.friend-availability {
+    display: block;
+    font-size: 12px;
+    color: #89978a;
+    margin-top: 2px;
+}
+
+.user-result-info {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.friend-name-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.friend-username {
+    font-size: 12px;
+    color: #89978a;
+}
+
+.friend-availability {
+    display: block;
+    font-size: 12px;
+    color: #a7b99b;
+}
+
+.user-result-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.friend-text-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-width: 0;
+}
+
+.friend-name-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 7px;
+}
+
+.friend-name-row strong {
+    margin: 0;
+}
+
+.friend-username {
+    font-size: 12px;
+    color: #89978a;
+}
+
+.friend-availability {
+    display: block;
+    font-size: 12px;
+    color: #a7b99b;
+    opacity: 1;
+    visibility: visible;
+}
+
+.friend-avatar {
+    flex-shrink: 0;
+}
+
+.friend-username {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: static !important;
+    color: #89978a;
+    font-size: 12px;
+}
+
+.friend-name-row {
+    display: flex !important;
+    align-items: center;
+    gap: 7px;
+}
+
+/* Hide username by default */
+.friend-username {
+    display: none;
+}
+
+/* Show username when hovering over friend row */
+.friend-row:hover .friend-username {
+    display: inline-block;
+}
+
+/* Keep name and username on the same line */
+.friend-name-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* Username hidden by default */
+.friend-name-row .friend-username {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+
+/* Username appears only when hovering over the friend row */
+.friend-row:hover .friend-name-row .friend-username {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.friend-avatar {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    flex-shrink: 0;
+}
+
+#avatar {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+.friend-avatar {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    flex-shrink: 0;
+}
+
+
+/* =====================================
+   ACCOUNT PANEL
+===================================== */
+
+.account-panel {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.account-details {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+    padding: 5px 8px;
+    border-radius: 7px;
+}
+
+.account-details:hover {
+    background: rgba(245, 243, 233, 0.06);
+}
+
+.account-details h4 {
+    cursor: pointer;
+}
+
+/* =====================================
+   PROFILE POPUP
+===================================== */
+
+.profile-popup {
+    display: none;
+    position: absolute;
+    left: 8px;
+    bottom: 85px;
+    width: 320px;
+    max-width: calc(100vw - 35px);
+    background: #202e25;
+    border: 1px solid rgba(245, 243, 233, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 99999;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.profile-popup.show {
+    display: block;
+    animation: profilePopupIn 0.16s ease;
+}
+
+@keyframes profilePopupIn {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.profile-popup-banner {
+    height: 90px;
+    background: #71876b;
+}
+
+.profile-popup-content {
+    position: relative;
+    padding: 0 16px 14px;
+}
+
+.profile-popup-avatar {
+    width: 76px;
+    height: 76px;
+    margin-top: -38px;
+    border: 6px solid #202e25;
+    border-radius: 50%;
+    background-color: #71876b;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f5f3e9;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.profile-popup-content h3 {
+    color: #f5f3e9;
+    font-size: 19px;
+    margin: 10px 0 3px;
+}
+
+.profile-popup-content > p {
+    color: #a7b99b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.profile-popup-custom-status {
+    margin-top: 9px !important;
+    color: #f5f3e9 !important;
+    overflow-wrap: anywhere;
+}
+
+.profile-popup-divider {
+    height: 1px;
+    background: rgba(245, 243, 233, 0.12);
+    margin: 15px 0 8px;
+}
+
+.profile-popup-action {
+    width: 100%;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 7px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: #f5f3e9;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.profile-popup-action:hover {
+    background: rgba(245, 243, 233, 0.08);
+}
+
+.profile-popup-action > span:first-child {
+    width: 20px;
+    color: #a7b99b;
+    font-size: 18px;
+    text-align: center;
+}
+
+.profile-popup-arrow {
+    margin-left: auto;
+    color: #a7b99b;
+    font-size: 22px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app" id="app">
+
+    <aside class="server-rail">
+
+        <button class="rail-button active" title="Home"
+            onclick="showPage('Friends')">W</button>
+
+        <div class="rail-divider"></div>
+
+        <button class="rail-button" title="Add a server"
+            onclick="notify('Server creation will be added later.')">+</button>
+
+        <button class="rail-button" title="Explore servers"
+            onclick="notify('Server discovery will be added later.')">◎</button>
+
+    </aside>
+
+    <aside class="sidebar">
+
+        <div class="search-area">
+            <input
+                class="search-box"
+                type="text"
+                placeholder="Find or start a conversation"
+                id="sidebarSearch"
+                onkeydown="if(event.key==='Enter') notify('No conversations found.')"
+            >
+        </div>
+
+        <nav class="nav-list">
+
+            <button class="nav-item active" data-page="Friends"
+                onclick="showPage('Friends')">
+                <span class="nav-icon">♟</span>
+                Friends
+            </button>
+
+            <button class="nav-item" data-page="Nitro"
+                onclick="showPage('Nitro')">
+                <span class="nav-icon">✦</span>
+                Nitro
+            </button>
+
+            <button class="nav-item" data-page="Shop"
+                onclick="showPage('Shop')">
+                <span class="nav-icon">▣</span>
+                Shop
+            </button>
+
+            <button class="nav-item" data-page="Quests"
+                onclick="showPage('Quests')">
+                <span class="nav-icon">⚑</span>
+                Quests
+            </button>
+
+        </nav>
+
+        <div class="dm-section">
+            <div class="section-title">
+                <span>DIRECT MESSAGES</span>
+                <button onclick="loadConversations()" title="Refresh">↻</button>
+            </div>
+
+            <div id="dmList" class="dm-list">
+                <p class="dm-empty">No conversations yet.</p>
+            </div>
+        </div>
+
+        
+<div class="account-panel">
+
+    <!-- PROFILE PICTURE: NOT CLICKABLE -->
+    <div class="avatar" id="avatar">W</div>
+
+    <input
+        type="file"
+        id="avatarUpload"
+        accept="image/png,image/jpeg,image/webp"
+        hidden
+    >
+
+    <!-- CLICKABLE MIDDLE AREA -->
+    <div class="account-details"
+         id="accountDetails"
+         onclick="toggleProfilePopup()">
+
+        <h4 id="bottomUsername">Loading...</h4>
+
+        <button
+            class="account-status-button"
+            id="accountStatusButton"
+            type="button"
+            onclick="event.stopPropagation(); openStatusEditor()">
+
+            <span class="status-dot"></span>
+            Online
+
+        </button>
+
+    </div>
+
+    <!-- SETTINGS: SEPARATE -->
+    <button
+        class="settings-button"
+        id="settingsButton"
+        title="Settings"
+        onclick="notify('Settings will be added later.')">
+
+        ⚙
+
+    </button>
+
+</div>
+
+<!-- PROFILE POPUP -->
+<div class="profile-popup" id="profilePopup">
+
+    <div class="profile-popup-banner"></div>
+
+    <div class="profile-popup-content">
+
+        <div class="profile-popup-avatar" id="profilePopupAvatar">
+            W
+        </div>
+
+        <h3 id="profilePopupName">Display Name</h3>
+
+        <p id="profilePopupUsername">@username</p>
+
+        <p class="profile-popup-custom-status"
+           id="profilePopupCustomStatus"></p>
+
+        <div class="profile-popup-divider"></div>
+
+        <button
+            class="profile-popup-action"
+            onclick="openEditProfile()">
+
+            <span>✎</span>
+            Edit Profile
+
+        </button>
+
+        <button
+            class="profile-popup-action"
+            onclick="openStatusFromProfile()">
+
+            <span>◉</span>
+            Set Status
+            <span class="profile-popup-arrow">›</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+
+    <div class="status-editor" id="statusEditor">
+    <div class="status-editor-header">
+        <h3>Set Your Status</h3>
+        <button onclick="closeStatusEditor()">×</button>
+    </div>
+
+    <label for="customStatusInput">CUSTOM STATUS</label>
+    <input
+        type="text"
+        id="customStatusInput"
+        maxlength="100"
+        placeholder="What are you up to?"
+    >
+
+    <label>ONLINE STATUS</label>
+
+<div class="status-dropdown" id="statusDropdown">
+
+    <button type="button"
+            class="status-dropdown-trigger"
+            id="statusDropdownTrigger"
+            onclick="toggleStatusDropdown()">
+
+        <span id="selectedStatusIcon"></span>
+        <span id="selectedStatusText">Online</span>
+
+        <svg viewBox="0 0 24 24" width="16" height="16"
+             fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m6 9 6 6 6-6"/>
+        </svg>
+    </button>
+
+    <div class="status-dropdown-menu" id="statusDropdownMenu">
+
+        <button type="button" onclick="selectUserStatus('online')">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8" fill="#43a55b"/>
+            </svg>
+            Online
+        </button>
+
+        <button type="button" onclick="selectUserStatus('idle')">
+            <svg viewBox="0 0 24 24">
+                <path d="M19 15.5A8 8 0 0 1 8.5 5
+                         8 8 0 1 0 19 15.5Z"
+                      fill="#f0b232"/>
+            </svg>
+            Idle
+        </button>
+
+        <button type="button" onclick="selectUserStatus('dnd')">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8" fill="#ed4245"/>
+                <path d="M8 12h8" stroke="#fff"
+                      stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            Do Not Disturb
+        </button>
+
+        <button type="button" onclick="selectUserStatus('invisible')">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8"
+                        fill="none" stroke="#9299a3" stroke-width="3"/>
+            </svg>
+            Invisible
+        </button>
+
+    </div>
+</div>
+
+<!-- Keeps compatibility with your existing save function -->
+<select id="userStatusSelect" hidden>
+    <option value="online">Online</option>
+    <option value="idle">Idle</option>
+    <option value="dnd">Do Not Disturb</option>
+    <option value="invisible">Invisible</option>
+</select>
+
+    <div class="status-editor-actions">
+        <button onclick="closeStatusEditor()">Cancel</button>
+        <button onclick="saveCustomStatus()">Save</button>
+    </div>
+</div>
+
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+
+            <div class="page-title">
+                <span id="titleIcon">♟</span>
+                <h2 id="pageTitle">Friends</h2>
+            </div>
+
+            <div class="top-actions">
+                <button class="top-action" title="Inbox"
+                    onclick="notify('Your inbox is empty.')">▣</button>
+
+                <button class="top-action" title="Help"
+                    onclick="notify('Welcome to WeYap!')">?</button>
+
+                <button class="top-action" title="Log out"
+                    onclick="logout()">↪</button>
+            </div>
+
+        </header>
+
+        <section id="friendsPage">
+
+            <div class="friends-tabs">
+
+                <button class="tab active" data-tab="Online"
+                    onclick="selectTab('Online')">Online</button>
+
+                <span class="tab-divider">•</span>
+
+                <button class="tab" data-tab="All"
+                    onclick="selectTab('All')">All</button>
+
+                <button class="tab" data-tab="Pending"
+                    onclick="selectTab('Pending')">Pending</button>
+
+                <button class="tab" data-tab="Blocked"
+                    onclick="selectTab('Blocked')">Blocked</button>
+
+                <button class="tab add-friend"
+                    onclick="openAddFriend()">Add Friend</button>
+
+            </div>
+
+            <div class="workspace">
+
+                <div class="center-content">
+
+                    <input
+                        type="text"
+                        class="friend-search"
+                        placeholder="Search"
+                        id="friendSearch"
+                        oninput="searchFriends()"
+                    >
+
+                    <div class="list-heading" id="listHeading">
+                        ONLINE — 0
+                    </div>
+
+                    <div id="friendResults" class="friend-results"></div>
+
+                    <div class="empty-friends" id="emptyFriends">
+
+                        <div class="empty-icon">♟</div>
+
+                        <h3 id="emptyTitle">It's quiet for now</h3>
+
+                        <p id="emptyDescription">
+                            When you add friends, you'll see them here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <aside class="active-panel">
+
+                    <h2>Active Now</h2>
+
+                    <div class="active-empty">
+                        <div class="empty-icon">◷</div>
+
+                        <h3>It's quiet for now...</h3>
+
+                        <p>
+                            When your friends start an activity,
+                            it will appear here.
+                        </p>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <section id="otherPage" class="simple-page" style="display:none">
+
+            <div class="simple-page-inner">
+                <div class="big-icon" id="otherIcon">✦</div>
+                <h2 id="otherTitle">Welcome to WeYap</h2>
+                <p id="otherDescription">
+                    This section is ready for future features.
+                </p>
+            </div>
+
+        </section>
+
+        <section id="chatPage" class="chat-page" style="display:none">
+
+            <header class="chat-header">
+                <button onclick="closeConversation()" class="chat-back">←</button>
+
+                <div class="dm-avatar" id="chatAvatar">W</div>
+
+                <div>
+                    <h3 id="chatUsername">Username</h3>
+                    <p>Direct Message</p>
+                </div>
+            </header>
+
+            <div id="messageList" class="message-list">
+                <p class="chat-empty">Loading messages...</p>
+            </div>
+
+            <div id="typingIndicator" class="typing-indicator"></div>
+
+            <div id="emojiPicker" class="emoji-picker">
+                <emoji-picker></emoji-picker>
+            </div>
+
+            <div id="replyPreview" class="reply-preview" style="display:none;">
+                <div class="reply-preview-content">
+                    <span id="replyingToName">Replying to...</span>
+                    <span id="replyingToText"></span>
+                </div>
+
+                <button type="button" onclick="cancelReply()">✕</button>
+            </div>
+
+            <form class="message-form" onsubmit="sendMessage(event)">
+                <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Message..."
+                    maxlength="4000"
+                    autocomplete="off"
+                    oninput="handleTyping()"
+                    required
+                >
+
+                <button type="submit" id="sendButton">Send</button>
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div class="notice" id="notice"></div>
+
+<script>
+// ==========================================
+// STATE
+// ==========================================
+
+let currentUser = null;
+let activeConversationId = null;
+let presenceChannel = null;
+let onlineUsers = new Set();
+let currentUserStatus = "online";
+let friendData = [];
+let noticeTimeout = null;
+let searchCounter = 0;
+let activeTab = "Online";
+let isAddFriendMode = false;
+
+let messageSubscription = null;
+let reactionChannel = null;
+let selectedReactionMessageId = null;
+
+let replyingToMessage = null;
+let messagesById = {};
+
+let typingChannel = null;
+let typingTimeout = null;
+let isTyping = false;
+let typingUsers = new Map();
+let typingTimers = new Map();
+
+// ==========================================
+// AUTHENTICATION
+// ==========================================
+
+
+async function initializeApp() {
+    const {
+        data: { session },
+        error
+    } = await supabaseClient.auth.getSession();
+
+    if (error || !session) {
+        window.location.replace("../../login.html");
+        return;
+    }
+
+    currentUser = session.user;
+    await loadMyAvatar();
+
+const metadata = currentUser.user_metadata || {};
+
+const username =
+    metadata.display_name ||
+    metadata.username ||
+    currentUser.email?.split("@")[0] ||
+    "WeYap User";
+
+document.getElementById("bottomUsername").textContent = username;
+
+document.getElementById("avatar").textContent =
+    username.charAt(0).toUpperCase();
+
+// Load saved status first
+await loadCurrentStatus();
+
+// Start presence after loading status
+await initializePresence();
+
+await loadFriendData();
+await loadConversations();
+
+document.getElementById("app").style.visibility = "visible";
+
+renderFriendList(activeTab);
+}
+
+initializeApp();
+
+
+
+// ==========================================
+// LOGOUT
+// ==========================================
+
+async function logout() {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        notify(error.message);
+        return;
+    }
+
+    window.location.replace("../../login.html");
+}
+
+
+// ==========================================
+// NOTIFICATIONS
+// ==========================================
+
+function notify(message) {
+    const notice = document.getElementById("notice");
+
+    notice.textContent = message;
+    notice.classList.add("show");
+
+    clearTimeout(noticeTimeout);
+
+    noticeTimeout = setTimeout(() => {
+        notice.classList.remove("show");
+    }, 2500);
+}
+
+
+// ==========================================
+// NAVIGATION
+// ==========================================
+
+function showPage(page) {
+    document.querySelectorAll(".nav-item").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.page === page
+        );
+    });
+
+    const friendsPage = document.getElementById("friendsPage");
+    const otherPage = document.getElementById("otherPage");
+
+    const icons = {
+        Friends: "♟",
+        Nitro: "✦",
+        Shop: "▣",
+        Quests: "⚑"
+    };
+
+    document.getElementById("pageTitle").textContent = page;
+    document.getElementById("titleIcon").textContent = icons[page] || "✦";
+
+    document.getElementById("chatPage").style.display = "none";
+
+    if (page === "Friends") {
+        friendsPage.style.display = "block";
+        otherPage.style.display = "none";
+        return;
+    }
+
+    friendsPage.style.display = "none";
+    otherPage.style.display = "flex";
+
+    document.getElementById("otherIcon").textContent = icons[page] || "✦";
+    document.getElementById("otherTitle").textContent = page;
+
+    const descriptions = {
+        Nitro: "Discover WeYap premium features here in the future.",
+        Shop: "Explore profile decorations and customization items here.",
+        Quests: "Your available activities and quests will appear here."
+    };
+
+    document.getElementById("otherDescription").textContent =
+        descriptions[page] || "";
+}
+
+
+// ==========================================
+// LOAD FRIEND DATA
+// ==========================================
+
+async function loadFriendData() {
+    if (!currentUser) return false;
+
+    const { data, error } = await supabaseClient.rpc(
+        "get_friend_data"
+    );
+
+    if (error) {
+        console.error("Friend data error:", error);
+        notify("Could not load friends.");
+        return false;
+    }
+
+    const { data: requests, error: requestError } =
+        await supabaseClient
+            .from("friend_requests")
+            .select("id, sender_id, receiver_id, status");
+
+    if (requestError) {
+        console.error("Request data error:", requestError);
+        notify("Could not load requests.");
+        return false;
+    }
+
+    friendData = (data || []).map(friend => {
+        const request = (requests || []).find(item =>
+            item.sender_id === currentUser.id
+                ? item.receiver_id === friend.profile_id
+                : item.sender_id === friend.profile_id
+        );
+
+        return {
+            ...friend,
+            request_id: request?.id || null
+        };
+    });
+
+    return true;
+}
+
+
+// ==========================================
+// FRIEND TABS
+// ==========================================
+
+async function selectTab(tab) {
+    activeTab = tab;
+    isAddFriendMode = false;
+
+    document.querySelectorAll(".tab[data-tab]").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.tab === tab
+        );
+    });
+
+    const input = document.getElementById("friendSearch");
+    input.value = "";
+    input.placeholder = "Search";
+
+    searchCounter++;
+
+    await loadFriendData();
+    renderFriendList(tab);
+}
+
+
+// ==========================================
+// ADD FRIEND
+// ==========================================
+
+function openAddFriend() {
+    isAddFriendMode = true;
+
+    document.querySelectorAll(".tab[data-tab]").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    const input = document.getElementById("friendSearch");
+
+    input.value = "";
+    input.placeholder = "Search by username...";
+    input.focus();
+
+    searchCounter++;
+
+    const container = document.getElementById("friendResults");
+    const emptyState = document.getElementById("emptyFriends");
+
+    container.innerHTML = "";
+    container.style.display = "none";
+
+    emptyState.style.display = "flex";
+
+    document.getElementById("emptyTitle").textContent =
+        "Find your friends";
+
+    document.getElementById("emptyDescription").textContent =
+        "Search for a username to send a friend request.";
+
+    document.getElementById("listHeading").textContent =
+        "ADD FRIEND";
+}
+
+
+// ==========================================
+// RENDER FRIEND LIST
+// ==========================================
+
+
+
+function renderFriendList(tab) {
+    const container = document.getElementById("friendResults");
+    const emptyState = document.getElementById("emptyFriends");
+
+    container.innerHTML = "";
+    container.style.display = "none";
+
+    const acceptedFriends = friendData.filter(
+        friend => friend.request_status === "accepted"
+    );
+
+    let filtered = [];
+
+    if (tab === "All") {
+        filtered = acceptedFriends;
+    }
+
+    if (tab === "Online") {
+        filtered = acceptedFriends.filter(
+            friend => onlineUsers.has(friend.profile_id)
+        );
+    }
+
+    if (tab === "Pending") {
+        filtered = friendData.filter(
+            friend => friend.request_status === "pending"
+        );
+    }
+
+    if (tab === "Blocked") {
+        filtered = [];
+    }
+
+    document.getElementById("listHeading").textContent =
+        `${tab.toUpperCase()} — ${filtered.length}`;
+
+    const messages = {
+        Online: [
+            "Nobody is online",
+            "When your friends come online, they'll appear here."
+        ],
+        All: [
+            "No friends yet",
+            "When you add friends, they'll appear here."
+        ],
+        Pending: [
+            "No pending requests",
+            "Friend requests will appear here."
+        ],
+        Blocked: [
+            "No blocked users",
+            "Users you block will appear here."
+        ]
+    };
+
+    if (filtered.length === 0) {
+        emptyState.style.display = "flex";
+
+        document.getElementById("emptyTitle").textContent =
+            messages[tab][0];
+
+        document.getElementById("emptyDescription").textContent =
+            messages[tab][1];
+
+        return;
+    }
+
+    emptyState.style.display = "none";
+    container.style.display = "block";
+
+    filtered.forEach(friend => {
+        const row = document.createElement("div");
+        row.className = "friend-row";
+        row.dataset.userId = friend.profile_id;
+
+        const info = document.createElement("div");
+info.className = "user-result-info";
+
+// Avatar with status indicator
+if (friend.request_status === "accepted") {
+    info.appendChild(createFriendAvatar(friend));
+}
+
+// Text container
+const textInfo = document.createElement("div");
+textInfo.className = "friend-text-info";
+
+// Display name and username: same line
+const nameRow = document.createElement("div");
+nameRow.className = "friend-name-row";
+
+const name = document.createElement("strong");
+name.textContent = friend.display_name || friend.username;
+
+const username = document.createElement("span");
+username.className = "friend-username";
+username.textContent = "@" + friend.username;
+
+nameRow.append(name, username);
+textInfo.appendChild(nameRow);
+
+// Status: directly below name
+if (friend.request_status === "accepted") {
+    const availability = document.createElement("span");
+    availability.className = "friend-availability";
+
+    const labels = {
+        online: "Online",
+        idle: "Idle",
+        dnd: "Do Not Disturb",
+        invisible: "Offline"
+    };
+
+    availability.textContent =
+        labels[friend.user_status] || "Offline";
+
+    textInfo.appendChild(availability);
+}
+
+info.appendChild(textInfo);
+row.appendChild(info);
+
+        // Accepted friend actions
+        if (friend.request_status === "accepted") {
+            const dmButton = document.createElement("button");
+
+            dmButton.className = "user-result-action";
+            dmButton.innerHTML = `
+                <svg viewBox="0 0 24 24"
+                     width="19"
+                     height="19"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                             8.5 8.5 0 0 1-7.6 4.7
+                             8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7
+                             a8.4 8.4 0 0 1-.9-3.8
+                             8.5 8.5 0 0 1 4.7-7.6
+                             8.4 8.4 0 0 1 3.8-.9h.5
+                             a8.5 8.5 0 0 1 8 8v.5z"/>
+                </svg>
+            `;
+
+            dmButton.title = "Message";
+            dmButton.setAttribute("aria-label", "Message");
+
+            dmButton.onclick = async () => {
+                const { data, error } = await supabaseClient.rpc(
+                    "open_dm",
+                    { other_user_id: friend.profile_id }
+                );
+
+                if (error) {
+                    notify(error.message);
+                    return;
+                }
+
+                await loadConversations();
+
+                openConversation(
+                    data,
+                    friend.display_name || friend.username
+                );
+            };
+
+            row.appendChild(dmButton);
+
+            // More options menu
+            const menuContainer = document.createElement("div");
+            menuContainer.className = "friend-menu-container";
+
+            const menuButton = document.createElement("button");
+            menuButton.className = "friend-menu-button";
+            menuButton.textContent = "⋮";
+            menuButton.title = "More options";
+
+            const menu = document.createElement("div");
+            menu.className = "friend-menu";
+            menu.style.display = "none";
+
+            // Video call
+            const videoOption = document.createElement("button");
+            videoOption.innerHTML = `
+                <svg viewBox="0 0 24 24" width="18" height="18"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="7" width="13" height="10" rx="2"/>
+                    <path d="m16 10 5-3v10l-5-3"/>
+                </svg>
+                <span>Start Video Call</span>
+            `;
+
+            videoOption.onclick = () => {
+                closeFriendMenus();
+                notify("Video calls will be added later.");
+            };
+
+            // Voice call
+            const voiceOption = document.createElement("button");
+            voiceOption.innerHTML = `
+                <svg viewBox="0 0 24 24" width="18" height="18"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.9v3a2 2 0 0 1-2.2 2
+                    19.8 19.8 0 0 1-8.6-3.1
+                    19.5 19.5 0 0 1-6-6
+                    19.8 19.8 0 0 1-3.1-8.6
+                    A2 2 0 0 1 4.1 2h3
+                    a2 2 0 0 1 2 1.7
+                    l.5 3a2 2 0 0 1-.6 1.8L7.2 10
+                    a16 16 0 0 0 6.8 6.8l1.5-1.8
+                    a2 2 0 0 1 1.8-.6l3 .5
+                    a2 2 0 0 1 1.7 2z"/>
+                </svg>
+                <span>Start Voice Call</span>
+            `;
+
+            voiceOption.onclick = () => {
+                closeFriendMenus();
+                notify("Voice calls will be added later.");
+            };
+
+            // Remove friend
+            const removeOption = document.createElement("button");
+            removeOption.innerHTML = `
+                <svg viewBox="0 0 24 24" width="18" height="18"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="10" cy="7" r="4"/>
+                    <path d="m17 8 5 5m0-5-5 5"/>
+                </svg>
+                <span>Remove Friend</span>
+            `;
+
+            removeOption.className = "remove-friend-option";
+
+            removeOption.onclick = () => {
+                closeFriendMenus();
+                notify("Friend removal will be added next.");
+            };
+
+            menu.append(videoOption, voiceOption, removeOption);
+
+            menuButton.onclick = (event) => {
+                event.stopPropagation();
+
+                const wasOpen = menu.style.display === "block";
+                closeFriendMenus();
+
+                if (wasOpen) return;
+
+                menu.style.display = "block";
+
+                const rect = menuButton.getBoundingClientRect();
+
+                const menuWidth = 190;
+                const menuHeight = menu.offsetHeight;
+
+                let top = rect.bottom + 6;
+                let left = rect.right - menuWidth;
+
+                if (top + menuHeight > window.innerHeight) {
+                    top = rect.top - menuHeight - 6;
+                }
+
+                left = Math.max(
+                    8,
+                    Math.min(left, window.innerWidth - menuWidth - 8)
+                );
+
+                menu.style.top = `${top}px`;
+                menu.style.left = `${left}px`;
+            };
+
+            menuContainer.append(menuButton, menu);
+            row.appendChild(menuContainer);
+        }
+
+        // Pending requests
+        if (friend.request_status === "pending") {
+            const actions = document.createElement("div");
+            actions.className = "request-actions";
+
+            if (friend.request_direction === "received") {
+                const accept = document.createElement("button");
+                accept.className = "user-result-action";
+                accept.textContent = "Accept";
+
+                accept.onclick = () =>
+                    respondToRequest(friend.request_id, "accepted");
+
+                const reject = document.createElement("button");
+                reject.className = "user-result-action";
+                reject.textContent = "Reject";
+
+                reject.onclick = () =>
+                    respondToRequest(friend.request_id, "rejected");
+
+                actions.append(accept, reject);
+            } else {
+                const sent = document.createElement("span");
+                sent.className = "friend-message";
+                sent.textContent = "Request Sent";
+
+                actions.appendChild(sent);
+            }
+
+            row.appendChild(actions);
+        }
+
+        container.appendChild(row);
+    });
+}
+
+
+document.addEventListener("click", (event) => {
+    if (!event.target.closest(".friend-menu-container")) {
+        closeFriendMenus();
+    }
+});
+
+function closeFriendMenus() {
+    document.querySelectorAll(".friend-menu").forEach(menu => {
+        menu.style.display = "none";
+    });
+}
+
+// ==========================================
+// USER SEARCH
+// ==========================================
+
+async function searchFriends() {
+    const query = document
+        .getElementById("friendSearch")
+        .value.trim();
+
+    const container = document.getElementById("friendResults");
+    const emptyState = document.getElementById("emptyFriends");
+
+    const thisSearch = ++searchCounter;
+
+    if (query.length < 2) {
+        container.innerHTML = "";
+        container.style.display = "none";
+
+        if (isAddFriendMode) {
+            emptyState.style.display = "flex";
+        }
+
+        return;
+    }
+
+    emptyState.style.display = "none";
+    container.style.display = "block";
+
+    container.innerHTML =
+        '<p class="friend-message">Searching...</p>';
+
+    const { data, error } = await supabaseClient.rpc(
+        "search_users",
+        { search_text: query }
+    );
+
+    if (thisSearch !== searchCounter) return;
+
+    if (error) {
+        console.error("Search error:", error);
+        container.textContent = "Search failed. Please try again.";
+        return;
+    }
+
+    container.innerHTML = "";
+
+    if (!data || data.length === 0) {
+        container.textContent = "No users found.";
+        return;
+    }
+
+    data.forEach(user => {
+        const relationship = friendData.find(
+            item => item.profile_id === user.profile_id
+        );
+
+        const row = document.createElement("div");
+        row.className = "user-result";
+
+        const info = document.createElement("div");
+        info.className = "user-result-info";
+
+        const name = document.createElement("strong");
+        name.textContent = user.display_name || user.username;
+
+        const username = document.createElement("span");
+        username.textContent = "@" + user.username;
+
+        info.append(name, username);
+
+        const action = document.createElement("button");
+        action.className = "user-result-action";
+
+        if (relationship?.request_status === "accepted") {
+            action.textContent = "Friends";
+            action.disabled = true;
+
+        } else if (relationship?.request_status === "pending") {
+            if (relationship.request_direction === "sent") {
+                action.textContent = "Request Sent";
+                action.disabled = true;
+            } else {
+                action.textContent = "Accept Request";
+
+                action.onclick = () =>
+                    respondToRequest(
+                        relationship.request_id,
+                        "accepted"
+                    );
+            }
+
+        } else {
+            action.textContent = "Add Friend";
+
+            action.onclick = () =>
+                sendFriendRequest(user.profile_id, action);
+        }
+
+        row.append(info, action);
+        container.appendChild(row);
+    });
+}
+
+
+// ==========================================
+// SEND FRIEND REQUEST
+// ==========================================
+
+async function sendFriendRequest(targetId, button) {
+    if (!currentUser) {
+        notify("Please log in first.");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Sending...";
+
+    const { error } = await supabaseClient
+        .from("friend_requests")
+        .insert({
+            sender_id: currentUser.id,
+            receiver_id: targetId
+        });
+
+    if (error) {
+        console.error("FRIEND REQUEST ERROR:", error);
+
+        notify(
+            error.code === "23505"
+                ? "Request or friendship already exists."
+                : error.message || "Could not send friend request."
+        );
+
+        button.disabled = false;
+        button.textContent = "Add Friend";
+        return;
+    }
+
+    notify("Friend request sent!");
+
+    await loadFriendData();
+    await searchFriends();
+}
+
+
+// ==========================================
+// ACCEPT OR REJECT REQUEST
+// ==========================================
+
+async function respondToRequest(requestId, status) {
+    if (!requestId) {
+        notify("Request not found. Refresh and try again.");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("friend_requests")
+        .update({ status })
+        .eq("id", requestId);
+
+    if (error) {
+        console.error("REQUEST UPDATE ERROR:", error);
+        notify(error.message || "Could not update friend request.");
+        return;
+    }
+
+    notify(
+        status === "accepted"
+            ? "Friend request accepted!"
+            : "Friend request rejected."
+    );
+
+    await loadFriendData();
+
+    if (isAddFriendMode) {
+        await searchFriends();
+    } else {
+        renderFriendList(activeTab);
+    }
+}
+
+
+// ==========================================
+// LOAD CONVERSATIONS
+// ==========================================
+
+
+async function loadConversations() {
+    const dmList = document.getElementById("dmList");
+
+    if (!dmList) return;
+
+    dmList.innerHTML =
+        '<p class="dm-empty">Loading conversations...</p>';
+
+    const { data, error } = await supabaseClient.rpc(
+        "get_my_conversations"
+    );
+
+    if (error) {
+        console.error("DM loading error:", error);
+        dmList.innerHTML =
+            '<p class="dm-empty">Could not load conversations.</p>';
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        dmList.innerHTML =
+            '<p class="dm-empty">No conversations yet.</p>';
+        return;
+    }
+
+    dmList.innerHTML = "";
+
+    data.forEach(conversation => {
+        const item = document.createElement("div");
+        item.className = "dm-item";
+        item.dataset.userId = conversation.friend_id;
+
+        // Avatar
+        const avatar = document.createElement("div");
+avatar.className = "dm-avatar";
+
+if (conversation.avatar_url) {
+    avatar.style.backgroundImage = `url("${conversation.avatar_url}")`;
+    avatar.style.backgroundSize = "cover";
+    avatar.style.backgroundPosition = "center";
+    avatar.style.backgroundRepeat = "no-repeat";
+} else {
+    avatar.textContent = (
+        conversation.display_name || conversation.username || "?"
+    ).charAt(0).toUpperCase();
+}
+
+        // Status indicator on avatar
+        const indicator = document.createElement("span");
+        indicator.className = "avatar-status-indicator";
+
+        const friend = friendData.find(
+    f => f.profile_id === conversation.friend_id
+);
+
+const isOnline = onlineUsers.has(conversation.friend_id);
+
+let status = "offline";
+
+if (isOnline) {
+    status = friend?.user_status || "online";
+}
+
+indicator.innerHTML = getStatusSVG(status);
+
+        avatar.appendChild(indicator);
+
+        // User information
+        const info = document.createElement("div");
+        info.className = "dm-info";
+
+        const name = document.createElement("div");
+        name.className = "dm-name";
+        name.textContent =
+            conversation.display_name || conversation.username;
+
+        const last = document.createElement("div");
+        last.className = "dm-last";
+        last.textContent =
+            conversation.last_message || "Start a conversation";
+
+        info.append(name, last);
+        item.append(avatar, info);
+
+        item.addEventListener("click", () => {
+            openConversation(
+                conversation.conversation_id,
+                conversation.display_name || conversation.username
+            );
+        });
+
+        dmList.appendChild(item);
+    });
+}
+
+
+
+// ==========================================
+// OPEN CONVERSATION
+// ==========================================
+
+async function openConversation(conversationId, username) {
+    activeConversationId = conversationId;
+
+    cancelReply();
+
+    // Reset typing state
+    isTyping = false;
+    clearTimeout(typingTimeout);
+    typingUsers.clear();
+
+    // Subscribe to chat updates
+    subscribeToMessages(conversationId);
+    subscribeToReactionUpdates(conversationId);
+    subscribeToTyping(conversationId);
+
+    document.getElementById("friendsPage").style.display = "none";
+    document.getElementById("otherPage").style.display = "none";
+
+    const chatPage = document.getElementById("chatPage");
+    chatPage.style.display = "flex";
+
+    document.getElementById("chatUsername").textContent = username;
+    document.getElementById("chatAvatar").textContent =
+        username.charAt(0).toUpperCase();
+
+    document.getElementById("messageInput").value = "";
+
+    closeEmojiPicker();
+
+    await loadMessages();
+
+    document.getElementById("messageInput").focus();
+}
+
+
+// ==========================================
+// CLOSE CONVERSATION
+// ==========================================
+
+function closeConversation() {
+    typingTimers.forEach(timer => clearTimeout(timer));
+    typingTimers.clear();
+    activeConversationId = null;
+
+    if (messageSubscription) {
+        supabaseClient.removeChannel(messageSubscription);
+        messageSubscription = null;
+    }
+
+    if (reactionChannel) {
+        supabaseClient.removeChannel(reactionChannel);
+        reactionChannel = null;
+    }
+
+    // Clean up typing channel
+    if (typingChannel) {
+        supabaseClient.removeChannel(typingChannel);
+        typingChannel = null;
+    }
+
+    clearTimeout(typingTimeout);
+    isTyping = false;
+    typingUsers.clear();
+
+    const indicator = document.getElementById("typingIndicator");
+    if (indicator) indicator.textContent = "";
+
+    cancelReply();
+    closeEmojiPicker();
+
+    document.getElementById("chatPage").style.display = "none";
+    document.getElementById("friendsPage").style.display = "block";
+
+    loadConversations();
+}
+
+
+// ==========================================
+// LOAD MESSAGES
+// ==========================================
+
+async function loadMessages() {
+    const messageList = document.getElementById("messageList");
+
+    if (!activeConversationId) return;
+
+    const conversationId = activeConversationId;
+
+    messageList.innerHTML =
+        '<p class="chat-empty">Loading messages...</p>';
+
+    const { data, error } = await supabaseClient
+        .from("messages")
+        .select("id, sender_id, content, created_at, edited_at, deleted_at, reply_to_message_id")
+        .eq("conversation_id", conversationId)
+        .order("created_at", { ascending: true });
+
+    if (activeConversationId !== conversationId) return;
+
+    if (error) {
+        console.error("Message loading error:", error);
+        messageList.innerHTML =
+            '<p class="chat-empty">Could not load messages.</p>';
+        return;
+    }
+
+    messageList.innerHTML = "";
+    messagesById = {};
+
+    if (!data || data.length === 0) {
+        messageList.innerHTML =
+            '<p class="chat-empty">This is the beginning of your conversation.</p>';
+        return;
+    }
+
+    data.forEach(message => {
+        messagesById[message.id] = message;
+    });
+
+    data.forEach(message => {
+        addMessageToChat(message);
+    });
+
+    messageList.scrollTop = messageList.scrollHeight;
+}
+
+
+// ==========================================
+// REPLY TO MESSAGE
+// ==========================================
+
+function startReply(messageId, username, content) {
+    const originalMessage = messagesById[messageId];
+
+    if (!originalMessage) {
+        notify("Original message could not be found.");
+        return;
+    }
+
+    if (originalMessage.deleted_at) {
+        content = "This message was deleted.";
+    }
+
+    replyingToMessage = messageId;
+
+    document.getElementById("replyingToName").textContent =
+        `Replying to ${username}`;
+
+    document.getElementById("replyingToText").textContent =
+        content || "This message was deleted.";
+
+    document.getElementById("replyPreview").style.display = "flex";
+
+    document.getElementById("messageInput").focus();
+}
+
+
+function cancelReply() {
+    replyingToMessage = null;
+
+    const preview = document.getElementById("replyPreview");
+
+    if (preview) {
+        preview.style.display = "none";
+    }
+}
+
+
+function jumpToMessage(messageId) {
+    const element = document.querySelector(
+        `[data-message-id="${messageId}"]`
+    );
+
+    if (!element) {
+        notify("Original message is not currently loaded.");
+        return;
+    }
+
+    element.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    element.classList.add("message-highlight");
+
+    setTimeout(() => {
+        element.classList.remove("message-highlight");
+    }, 1500);
+}
+
+
+// ==========================================
+// SEND MESSAGE
+// ==========================================
+
+async function sendMessage(event) {
+    event.preventDefault();
+
+    if (!activeConversationId || !currentUser) return;
+
+    const input = document.getElementById("messageInput");
+    const button = document.getElementById("sendButton");
+
+    const content = input.value.trim();
+
+    if (!content) return;
+
+    button.disabled = true;
+
+    const conversationId = activeConversationId;
+    const replyId = replyingToMessage;
+
+    const { error } = await supabaseClient
+        .from("messages")
+        .insert({
+            conversation_id: conversationId,
+            sender_id: currentUser.id,
+            content: content,
+            reply_to_message_id: replyId
+        });
+
+    button.disabled = false;
+
+    if (error) {
+        console.error("Send message error:", error);
+        notify(error.message || "Could not send message.");
+        return;
+    }
+
+    if (activeConversationId !== conversationId) return;
+
+    input.value = "";
+
+    cancelReply();
+
+    await loadMessages();
+    await loadConversations();
+
+    input.focus();
+}
+
+function subscribeToTyping(conversationId) {
+    if (typingChannel) {
+        supabaseClient.removeChannel(typingChannel);
+        typingChannel = null;
+    }
+
+    typingUsers.clear();
+    typingTimers.forEach(timer => clearTimeout(timer));
+    typingTimers.clear();
+
+    updateTypingIndicator();
+
+    typingChannel = supabaseClient
+        .channel("typing:" + conversationId)
+
+        .on("broadcast", { event: "typing" }, ({ payload }) => {
+            if (activeConversationId !== conversationId) return;
+            if (!payload?.user_id || !payload?.username) return;
+            if (payload.user_id === currentUser.id) return;
+
+            typingUsers.set(payload.user_id, payload.username);
+
+            if (typingTimers.has(payload.user_id)) {
+                clearTimeout(typingTimers.get(payload.user_id));
+            }
+
+            const timer = setTimeout(() => {
+                typingUsers.delete(payload.user_id);
+                typingTimers.delete(payload.user_id);
+                updateTypingIndicator();
+            }, 2500);
+
+            typingTimers.set(payload.user_id, timer);
+
+            updateTypingIndicator();
+        })
+
+        .on("broadcast", { event: "stop_typing" }, ({ payload }) => {
+            if (!payload?.user_id) return;
+
+            typingUsers.delete(payload.user_id);
+
+            if (typingTimers.has(payload.user_id)) {
+                clearTimeout(typingTimers.get(payload.user_id));
+                typingTimers.delete(payload.user_id);
+            }
+
+            updateTypingIndicator();
+        })
+
+        .subscribe();
+}
+
+function updateTypingIndicator() {
+    const indicator = document.getElementById("typingIndicator");
+    if (!indicator) return;
+
+    const usernames = [...typingUsers.values()];
+
+    if (usernames.length === 0) {
+        indicator.textContent = "";
+    } else if (usernames.length === 1) {
+        indicator.textContent = usernames[0] + " is typing...";
+    } else {
+        indicator.textContent = usernames.slice(0, 2).join(", ") + " are typing...";
+    }
+}
+
+function sendTypingEvent(eventName) {
+    if (!typingChannel || !currentUser) return;
+
+    typingChannel.send({
+        type: "broadcast",
+        event: eventName,
+        payload: {
+            user_id: currentUser.id,
+            username: currentUser.user_metadata?.username || "Unknown user"
+        }
+    });
+}
+
+function handleTyping() {
+    if (!activeConversationId || !typingChannel) return;
+
+    if (!isTyping) {
+        isTyping = true;
+        sendTypingEvent("typing");
+    }
+
+    clearTimeout(typingTimeout);
+
+    typingTimeout = setTimeout(() => {
+        isTyping = false;
+        sendTypingEvent("stop_typing");
+    }, 2000);
+}
+
+
+async function initializePresence() {
+    if (!currentUser) return;
+
+    if (presenceChannel) {
+        await supabaseClient.removeChannel(presenceChannel);
+        presenceChannel = null;
+    }
+
+    presenceChannel = supabaseClient.channel("weyap-online", {
+        config: {
+            presence: {
+                key: currentUser.id
+            }
+        }
+    });
+
+    presenceChannel.on("presence", { event: "sync" }, () => {
+        const state = presenceChannel.presenceState();
+
+        onlineUsers = new Set(Object.keys(state));
+
+        updateOnlineStatuses();
+    });
+
+    presenceChannel.on(
+        "postgres_changes",
+        {
+            event: "UPDATE",
+            schema: "public",
+            table: "profiles"
+        },
+        payload => {
+            const updatedProfile = payload.new;
+
+            const friend = friendData.find(
+                item => item.profile_id === updatedProfile.id
+            );
+
+            if (!friend) return;
+
+            friend.custom_status = updatedProfile.custom_status;
+            friend.user_status = updatedProfile.user_status;
+
+            updateOnlineStatuses();
+
+            console.log("Friend status updated:", friend.username);
+        }
+    );
+
+    presenceChannel.subscribe(async (status, error) => {
+        console.log("PRESENCE CHANNEL:", status);
+
+        if (error) {
+            console.error("PRESENCE ERROR:", error);
+        }
+
+        if (status === "SUBSCRIBED") {
+            console.log("Realtime connected!");
+
+            await syncMyPresence();
+        }
+    });
+}
+
+async function syncMyPresence() {
+    if (!presenceChannel || !currentUser) return;
+
+    if (currentUserStatus === "invisible") {
+        await presenceChannel.untrack();
+        console.log("You are invisible.");
+        return;
+    }
+
+    await presenceChannel.track({
+        username: currentUser.user_metadata?.username || "Unknown",
+        online_at: new Date().toISOString()
+    });
+
+    console.log("Your presence is visible.");
+}
+
+
+function updateOnlineStatuses() {
+    document.querySelectorAll(".friend-row[data-user-id]").forEach(row => {
+        const userId = row.dataset.userId;
+        const online = onlineUsers.has(userId);
+
+        const status = row.querySelector(".online-status");
+
+        if (status) {
+            status.classList.toggle("is-online", online);
+            status.classList.toggle("is-offline", !online);
+            status.title = online ? "Online" : "Offline";
+        }
+
+        const friend = friendData.find(
+            item => item.profile_id === userId
+        );
+
+        if (friend) {
+            const avatar = row.querySelector(".friend-avatar");
+
+            if (avatar) {
+                const indicator = avatar.querySelector(
+                    ".avatar-status-indicator"
+                );
+
+                if (indicator) {
+                    indicator.innerHTML = getStatusSVG(
+                        online ? friend.user_status : "offline"
+                    );
+                }
+            }
+        }
+    });
+
+    if (activeTab === "Online") {
+        const count = friendData.filter(friend =>
+            friend.request_status === "accepted" &&
+            onlineUsers.has(friend.profile_id)
+        ).length;
+
+        document.getElementById("listHeading").textContent =
+            `ONLINE — ${count}`;
+    }
+}
+
+function getStatusSVG(status) {
+    const icons = {
+        online: `
+            <circle cx="12" cy="12" r="8" fill="#43a55b"/>
+        `,
+
+        idle: `
+            <path d="M19 15.5A8 8 0 0 1 8.5 5
+                     8 8 0 1 0 19 15.5Z"
+                  fill="#f0b232"/>
+        `,
+
+        dnd: `
+            <circle cx="12" cy="12" r="8" fill="#ed4245"/>
+            <path d="M8 12h8"
+                  stroke="white"
+                  stroke-width="2.5"
+                  stroke-linecap="round"/>
+        `,
+
+        offline: `
+            <circle cx="12" cy="12" r="8"
+                    fill="none"
+                    stroke="#9299a3"
+                    stroke-width="3"/>
+        `
+    };
+
+    return `
+        <svg viewBox="0 0 24 24"
+             width="100%"
+             height="100%"
+             aria-hidden="true">
+            ${icons[status] || icons.offline}
+        </svg>
+    `;
+}
+
+// ==========================================
+// MESSAGE REALTIME
+// ==========================================
+
+function subscribeToMessages(conversationId) {
+    if (messageSubscription) {
+        supabaseClient.removeChannel(messageSubscription);
+        messageSubscription = null;
+    }
+
+    messageSubscription = supabaseClient
+        .channel("chat-" + conversationId)
+
+        .on(
+            "postgres_changes",
+            {
+                event: "INSERT",
+                schema: "public",
+                table: "messages",
+                filter: "conversation_id=eq." + conversationId
+            },
+            (payload) => {
+                const message = payload.new;
+
+                if (activeConversationId !== conversationId) return;
+
+                if (
+                    document.querySelector(
+                        `[data-message-id="${message.id}"]`
+                    )
+                ) return;
+
+                if (message.deleted_at) return;
+
+                messagesById[message.id] = message;
+                addMessageToChat(message);
+            }
+        )
+
+        .on(
+            "postgres_changes",
+            {
+                event: "UPDATE",
+                schema: "public",
+                table: "messages",
+                filter: "conversation_id=eq." + conversationId
+            },
+            (payload) => {
+                const message = payload.new;
+
+                if (activeConversationId !== conversationId) return;
+
+                messagesById[message.id] = message;
+
+                const element = document.querySelector(
+                    `[data-message-id="${message.id}"]`
+                );
+
+                if (!element) return;
+
+                const content = element.querySelector(".message-content");
+
+                if (message.deleted_at) {
+                    element.querySelector(".message-actions")?.remove();
+                    element.querySelector(".edited-label")?.remove();
+
+                    if (content) {
+                        content.textContent = "This message was deleted.";
+                    }
+
+                    updateQuotedReplies(message.id, "This message was deleted.");
+
+                    return;
+                }
+
+                if (content) {
+                    content.textContent = message.content;
+                }
+
+                updateQuotedReplies(message.id, message.content);
+
+                let editedLabel = element.querySelector(".edited-label");
+
+                if (!editedLabel && message.edited_at) {
+                    editedLabel = document.createElement("span");
+                    editedLabel.className = "edited-label";
+                    editedLabel.textContent = "(edited)";
+                    element.appendChild(editedLabel);
+                }
+            }
+        )
+
+        .subscribe();
+}
+
+
+// ==========================================
+// UPDATE VISIBLE REPLIES
+// ==========================================
+
+function updateQuotedReplies(originalMessageId, newText) {
+    document.querySelectorAll(".message").forEach(item => {
+        const quotedMessageId =
+            messagesById[item.dataset.messageId]?.reply_to_message_id;
+
+        if (quotedMessageId !== originalMessageId) return;
+
+        const quote = item.querySelector(".reply-message-text");
+
+        if (quote) {
+            quote.textContent = newText;
+        }
+    });
+}
+
+
+// ==========================================
+// ADD MESSAGE TO CHAT
+// ==========================================
+
+function addMessageToChat(message) {
+    const messageList = document.getElementById("messageList");
+
+    if (
+        document.querySelector(
+            `[data-message-id="${message.id}"]`
+        )
+    ) return;
+
+    messagesById[message.id] = message;
+
+    const element = document.createElement("div");
+
+    element.className = "message " +
+        (message.sender_id === currentUser.id ? "mine" : "theirs");
+
+    element.dataset.messageId = message.id;
+
+    // REPLY PREVIEW INSIDE MESSAGE
+    if (message.reply_to_message_id) {
+        const original = messagesById[message.reply_to_message_id];
+
+        const replyBox = document.createElement("div");
+        replyBox.className = "reply-message";
+
+        const replyName = document.createElement("span");
+        replyName.className = "reply-message-name";
+
+        const replyText = document.createElement("span");
+        replyText.className = "reply-message-text";
+
+        if (original) {
+            replyName.textContent =
+                original.sender_id === currentUser.id
+                    ? "You"
+                    : document.getElementById("chatUsername").textContent;
+
+            replyText.textContent = original.deleted_at
+                ? "This message was deleted."
+                : original.content;
+        } else {
+            replyName.textContent = "Original message";
+            replyText.textContent = "Message unavailable";
+        }
+
+        replyBox.append(replyName, replyText);
+
+        replyBox.addEventListener("click", () => {
+            jumpToMessage(message.reply_to_message_id);
+        });
+
+        element.appendChild(replyBox);
+    }
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+    content.textContent = message.deleted_at
+        ? "This message was deleted."
+        : message.content;
+
+    const time = document.createElement("span");
+    time.className = "message-time";
+    time.textContent = new Date(message.created_at).toLocaleTimeString(
+        [],
+        {
+            hour: "2-digit",
+            minute: "2-digit"
+        }
+    );
+
+    element.append(content, time);
+
+    if (message.edited_at && !message.deleted_at) {
+        const editedLabel = document.createElement("span");
+        editedLabel.className = "edited-label";
+        editedLabel.textContent = "(edited)";
+        element.appendChild(editedLabel);
+    }
+
+    // MESSAGE ACTIONS
+    if (!message.deleted_at) {
+        const actions = document.createElement("div");
+        actions.className = "message-actions";
+
+        // REPLY BUTTON
+        const replyButton = document.createElement("button");
+        replyButton.type = "button";
+        replyButton.textContent = "↩ Reply";
+
+        replyButton.onclick = () => {
+            const username =
+                message.sender_id === currentUser.id
+                    ? "yourself"
+                    : document.getElementById("chatUsername").textContent;
+
+            startReply(
+                message.id,
+                username,
+                message.content
+            );
+        };
+
+        actions.appendChild(replyButton);
+
+        // REACTION BUTTON
+        const reactButton = document.createElement("button");
+        reactButton.textContent = "☺ React";
+        reactButton.type = "button";
+        reactButton.onclick = () => showReactionPicker(message.id);
+
+        actions.appendChild(reactButton);
+
+        // EDIT AND DELETE (OWN MESSAGES ONLY)
+        if (message.sender_id === currentUser.id) {
+            const editButton = document.createElement("button");
+            editButton.textContent = "Edit";
+            editButton.onclick = () => editMessage(message.id, content);
+
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.className = "delete-button";
+            deleteButton.onclick = () => deleteMessage(message.id, element);
+
+            actions.append(editButton, deleteButton);
+        }
+
+        element.appendChild(actions);
+    }
+
+    // REACTION DISPLAY
+    const reactions = document.createElement("div");
+    reactions.className = "message-reactions";
+    reactions.dataset.messageId = message.id;
+
+    element.appendChild(reactions);
+
+    messageList.appendChild(element);
+
+    loadMessageReactions(message.id);
+
+    messageList.scrollTop = messageList.scrollHeight;
+}
+
+
+// ==========================================
+// EDIT MESSAGE
+// ==========================================
+
+async function editMessage(messageId, contentElement) {
+    const messageElement = contentElement.closest(".message");
+
+    if (messageElement.querySelector(".edit-form")) return;
+
+    const oldContent = contentElement.textContent;
+
+    const form = document.createElement("form");
+    form.className = "edit-form";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.value = oldContent;
+    input.maxLength = 4000;
+    input.className = "edit-input";
+
+    const saveButton = document.createElement("button");
+    saveButton.type = "submit";
+    saveButton.textContent = "Save";
+
+    const cancelButton = document.createElement("button");
+    cancelButton.type = "button";
+    cancelButton.textContent = "Cancel";
+
+    cancelButton.onclick = () => {
+        contentElement.style.display = "";
+        form.remove();
+    };
+
+    form.append(input, saveButton, cancelButton);
+
+    contentElement.style.display = "none";
+    contentElement.after(form);
+
+    input.focus();
+    input.select();
+
+    form.onsubmit = async (event) => {
+        event.preventDefault();
+
+        const newContent = input.value.trim();
+
+        if (!newContent || newContent.length > 4000) {
+            notify("Enter a valid message.");
+            return;
+        }
+
+        saveButton.disabled = true;
+
+        const { error } = await supabaseClient
+            .from("messages")
+            .update({ content: newContent })
+            .eq("id", messageId)
+            .eq("sender_id", currentUser.id);
+
+        if (error) {
+            notify(error.message);
+            saveButton.disabled = false;
+            return;
+        }
+
+        contentElement.textContent = newContent;
+        contentElement.style.display = "";
+        form.remove();
+
+        if (messagesById[messageId]) {
+            messagesById[messageId].content = newContent;
+        }
+
+        updateQuotedReplies(messageId, newContent);
+
+        notify("Message edited!");
+    };
+}
+
+
+// ==========================================
+// DELETE MESSAGE
+// ==========================================
+
+async function deleteMessage(messageId, messageElement) {
+    const deleteButton = messageElement.querySelector(".delete-button");
+
+    if (!deleteButton) return;
+
+    if (deleteButton.dataset.confirm !== "yes") {
+        deleteButton.dataset.confirm = "yes";
+        deleteButton.textContent = "Confirm delete";
+        notify("Click Confirm delete to delete this message.");
+        return;
+    }
+
+    deleteButton.disabled = true;
+    deleteButton.textContent = "Deleting...";
+
+    const deletedTime = new Date().toISOString();
+
+    const { error } = await supabaseClient
+        .from("messages")
+        .update({
+            deleted_at: deletedTime
+        })
+        .eq("id", messageId)
+        .eq("sender_id", currentUser.id)
+        .is("deleted_at", null);
+
+    if (error) {
+        console.error("Delete message error:", error);
+        notify(error.message || "Could not delete message.");
+        deleteButton.disabled = false;
+        deleteButton.textContent = "Delete";
+        deleteButton.dataset.confirm = "no";
+        return;
+    }
+
+    messageElement.querySelector(".message-actions")?.remove();
+
+    const content = messageElement.querySelector(".message-content");
+
+    if (content) {
+        content.textContent = "This message was deleted.";
+    }
+
+    if (messagesById[messageId]) {
+        messagesById[messageId].deleted_at = deletedTime;
+    }
+
+    updateQuotedReplies(messageId, "This message was deleted.");
+
+    notify("Message deleted!");
+}
+
+
+// ==========================================
+// EMOJI PICKER
+// ==========================================
+
+function showReactionPicker(messageId) {
+    const picker = document.getElementById("emojiPicker");
+
+    if (!picker) return;
+
+    const emojiElement = picker.querySelector("emoji-picker");
+
+    if (!emojiElement) return;
+
+    if (
+        picker.classList.contains("show") &&
+        selectedReactionMessageId === messageId
+    ) {
+        closeEmojiPicker();
+        return;
+    }
+
+    selectedReactionMessageId = messageId;
+    picker.classList.add("show");
+
+    emojiElement.removeEventListener("emoji-click", handleEmojiClick);
+    emojiElement.addEventListener("emoji-click", handleEmojiClick);
+}
+
+
+function closeEmojiPicker() {
+    const picker = document.getElementById("emojiPicker");
+
+    if (picker) {
+        picker.classList.remove("show");
+    }
+
+    selectedReactionMessageId = null;
+}
+
+
+async function handleEmojiClick(event) {
+    if (!selectedReactionMessageId) return;
+
+    const emoji = event.detail.unicode;
+    const messageId = selectedReactionMessageId;
+
+    closeEmojiPicker();
+
+    await toggleReaction(messageId, emoji);
+}
+
+
+// ==========================================
+// LOAD MESSAGE REACTIONS
+// ==========================================
+
+async function loadMessageReactions(messageId) {
+    const { data, error } = await supabaseClient
+        .from("message_reactions")
+        .select("id, user_id, emoji")
+        .eq("message_id", messageId);
+
+    if (error) {
+        console.error("Reaction loading error:", error);
+        return;
+    }
+
+    const container = document.querySelector(
+        `.message-reactions[data-message-id="${messageId}"]`
+    );
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    const grouped = {};
+
+    (data || []).forEach(reaction => {
+        if (!grouped[reaction.emoji]) {
+            grouped[reaction.emoji] = {
+                count: 0,
+                users: []
+            };
+        }
+
+        grouped[reaction.emoji].count++;
+        grouped[reaction.emoji].users.push(reaction.user_id);
+    });
+
+    Object.entries(grouped).forEach(([emoji, info]) => {
+        const chip = document.createElement("button");
+
+        chip.type = "button";
+        chip.className = "reaction-chip";
+
+        if (info.users.includes(currentUser.id)) {
+            chip.classList.add("active");
+        }
+
+        chip.textContent = `${emoji} ${info.count}`;
+
+        chip.title = info.users.includes(currentUser.id)
+            ? "You reacted to this message"
+            : "React to this message";
+
+        chip.onclick = () => toggleReaction(messageId, emoji);
+
+        container.appendChild(chip);
+    });
+}
+
+
+// ==========================================
+// ADD OR REMOVE REACTION
+// ==========================================
+
+async function toggleReaction(messageId, emoji) {
+    if (!currentUser) return;
+
+    const { data: existing, error: findError } = await supabaseClient
+        .from("message_reactions")
+        .select("id")
+        .eq("message_id", messageId)
+        .eq("user_id", currentUser.id)
+        .eq("emoji", emoji)
+        .maybeSingle();
+
+    if (findError) {
+        console.error(findError);
+        notify("Could not check your reaction.");
+        return;
+    }
+
+    if (existing) {
+        const { error } = await supabaseClient
+            .from("message_reactions")
+            .delete()
+            .eq("id", existing.id);
+
+        if (error) {
+            console.error(error);
+            notify("Could not remove reaction.");
+            return;
+        }
+
+    } else {
+        const { error } = await supabaseClient
+            .from("message_reactions")
+            .insert({
+                message_id: messageId,
+                user_id: currentUser.id,
+                emoji: emoji
+            });
+
+        if (error) {
+            console.error(error);
+            notify("Could not add reaction.");
+            return;
+        }
+    }
+
+    await loadMessageReactions(messageId);
+}
+
+
+// ==========================================
+// REACTION REALTIME
+// ==========================================
+
+function subscribeToReactionUpdates(conversationId) {
+    if (reactionChannel) {
+        supabaseClient.removeChannel(reactionChannel);
+        reactionChannel = null;
+    }
+
+    reactionChannel = supabaseClient
+        .channel("reactions-" + conversationId)
+
+        .on(
+            "postgres_changes",
+            {
+                event: "*",
+                schema: "public",
+                table: "message_reactions"
+            },
+            (payload) => {
+                if (activeConversationId !== conversationId) return;
+
+                const messageId =
+                    payload.new?.message_id ||
+                    payload.old?.message_id;
+
+                if (!messageId) return;
+
+                const messageElement = document.querySelector(
+                    `[data-message-id="${messageId}"]`
+                );
+
+                if (messageElement) {
+                    loadMessageReactions(messageId);
+                }
+            }
+        )
+
+        .subscribe();
+}
+
+
+// ==========================================
+// CLOSE PICKER WHEN CLICKING OUTSIDE IT
+// ==========================================
+
+document.addEventListener("click", (event) => {
+    const picker = document.getElementById("emojiPicker");
+
+    if (!picker || !picker.classList.contains("show")) return;
+
+    const clickedReactButton = event.target.closest(".message-actions button");
+
+    if (
+        !picker.contains(event.target) &&
+        !clickedReactButton
+    ) {
+        closeEmojiPicker();
+    }
+});
+
+function createOnlineStatus(userId) {
+    const status = document.createElement("span");
+
+    status.className = "online-status";
+    status.dataset.userId = userId;
+
+    const online = onlineUsers.has(userId);
+
+    status.classList.add(online ? "is-online" : "is-offline");
+    status.title = online ? "Online" : "Offline";
+
+    return status;
+}
+
+function openStatusEditor() {
+    if (!currentUser) {
+        notify("Please log in first.");
+        return;
+    }
+
+    
+
+    document.getElementById("statusEditor").classList.add("show");
+
+    loadCurrentStatus();
+}
+
+function closeStatusEditor() {
+    document.getElementById("statusEditor").classList.remove("show");
+}
+
+async function loadCurrentStatus() {
+    const { data, error } = await supabaseClient
+        .from("profiles")
+        .select("custom_status, user_status")
+        .eq("id", currentUser.id)
+        .single();
+
+    if (error) {
+        console.error("LOAD STATUS ERROR:", error);
+        notify("Status error: " + error.message);
+        return;
+    }
+
+    const customStatus = data.custom_status || "";
+    const userStatus = data.user_status || "online";
+
+    currentUserStatus = userStatus;
+
+    document.getElementById("customStatusInput").value =
+        customStatus;
+
+    document.getElementById("userStatusSelect").value =
+        userStatus;
+
+    syncStatusDropdown();
+
+    updateAccountStatus(userStatus, customStatus);
+
+    await syncMyPresence();
+}
+
+async function saveCustomStatus() {
+    if (!currentUser) return;
+
+    const customStatus = document
+        .getElementById("customStatusInput")
+        .value.trim();
+
+    const userStatus = document
+        .getElementById("userStatusSelect")
+        .value;
+
+    const { error } = await supabaseClient
+        .from("profiles")
+        .update({
+            custom_status: customStatus || null,
+            user_status: userStatus
+        })
+        .eq("id", currentUser.id);
+
+    if (error) {
+        console.error("Status update error:", error);
+        notify("Couldn't save your status.");
+        return;
+    }
+
+    currentUserStatus = userStatus;
+
+    updateAccountStatus(userStatus, customStatus);
+
+    await syncMyPresence();
+
+    closeStatusEditor();
+
+    notify("Your status has been updated!");
+}
+
+function updateAccountStatus(status, customStatus = "") {
+    const button = document.getElementById("accountStatusButton");
+    if (!button) return;
+
+    const labels = {
+        online: "Online",
+        idle: "Idle",
+        dnd: "Do Not Disturb",
+        invisible: "Invisible"
+    };
+
+    const icons = {
+        online: `<circle cx="12" cy="12" r="8" fill="#43a55b"/>`,
+
+        idle: `<path d="M19 15.5A8 8 0 0 1 8.5 5 8 8 0 1 0 19 15.5Z" fill="#f0b232"/>`,
+
+        dnd: `<circle cx="12" cy="12" r="8" fill="#ed4245"/>
+              <path d="M8 12h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>`,
+
+        invisible: `<circle cx="12" cy="12" r="8" fill="none" stroke="#9299a3" stroke-width="3"/>`
+    };
+
+    const selectedStatus = labels[status] ? status : "online";
+
+    button.textContent = labels[selectedStatus];
+
+    button.title = customStatus || labels[selectedStatus];
+
+    let customElement = document.getElementById("bottomCustomStatus");
+
+    if (!customElement) {
+        customElement = document.createElement("p");
+        customElement.id = "bottomCustomStatus";
+        customElement.className = "bottom-custom-status";
+
+        document.querySelector(".account-details")
+            .appendChild(customElement);
+    }
+
+    customElement.textContent = customStatus || "";
+    customElement.style.display = customStatus ? "block" : "none";
+
+    updateMyAvatarIndicator(status);
+}
+
+
+function toggleStatusDropdown() {
+    document.getElementById("statusDropdownMenu")
+        .classList.toggle("show");
+}
+
+function selectUserStatus(status) {
+    const labels = {
+        online: "Online",
+        idle: "Idle",
+        dnd: "Do Not Disturb",
+        invisible: "Invisible"
+    };
+
+    const icons = {
+        online: `<circle cx="12" cy="12" r="8" fill="#43a55b"/>`,
+        idle: `<path d="M19 15.5A8 8 0 0 1 8.5 5 8 8 0 1 0 19 15.5Z" fill="#f0b232"/>`,
+        dnd: `<circle cx="12" cy="12" r="8" fill="#ed4245"/><path d="M8 12h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>`,
+        invisible: `<circle cx="12" cy="12" r="8" fill="none" stroke="#9299a3" stroke-width="3"/>`
+    };
+
+    if (!labels[status]) return;
+
+    document.getElementById("userStatusSelect").value = status;
+
+    document.getElementById("selectedStatusIcon").innerHTML = `
+        <svg viewBox="0 0 24 24" width="20" height="20">
+            ${icons[status]}
+        </svg>
+    `;
+
+    document.getElementById("selectedStatusText").textContent =
+        labels[status];
+
+    document.getElementById("statusDropdownMenu")
+        .classList.remove("show");
+}
+
+function syncStatusDropdown() {
+    const status = document.getElementById("userStatusSelect").value;
+    selectUserStatus(status);
+}
+
+
+async function loadMyAvatar() {
+    if (!currentUser) return;
+
+    const { data, error } = await supabaseClient
+        .from("profiles")
+        .select("avatar_url")
+        .eq("id", currentUser.id)
+        .single();
+
+    if (error) {
+        console.error("Could not load my avatar:", error);
+        return;
+    }
+
+    const avatar = document.getElementById("avatar");
+    if (!avatar) return;
+
+    if (data.avatar_url) {
+        avatar.style.backgroundImage = `url("${data.avatar_url}")`;
+        avatar.style.backgroundSize = "cover";
+        avatar.style.backgroundPosition = "center";
+        avatar.style.backgroundRepeat = "no-repeat";
+        avatar.textContent = "";
+    } else {
+        avatar.style.backgroundImage = "none";
+        avatar.textContent = (
+            currentUser.user_metadata?.display_name ||
+            currentUser.user_metadata?.username ||
+            "W"
+        ).charAt(0).toUpperCase();
+    }
+}
+
+
+// ==========================================
+// FRIEND PROFILE AVATAR
+// ==========================================
+
+function createFriendAvatar(friend) {
+    const avatar = document.createElement("div");
+    avatar.className = "friend-avatar";
+
+    if (friend.avatar_url) {
+        avatar.style.backgroundImage = `url("${friend.avatar_url}")`;
+        avatar.style.backgroundSize = "cover";
+        avatar.style.backgroundPosition = "center";
+        avatar.style.backgroundRepeat = "no-repeat";
+    } else {
+        avatar.textContent = (
+            friend.display_name || friend.username || "?"
+        ).charAt(0).toUpperCase();
+    }
+
+    const indicator = document.createElement("span");
+    indicator.className = "avatar-status-indicator";
+
+    const online = onlineUsers.has(friend.profile_id);
+
+    indicator.innerHTML = getStatusSVG(
+        online ? friend.user_status : "offline"
+    );
+
+    avatar.appendChild(indicator);
+
+    return avatar;
+}
+
+
+// ==========================================
+// MY AVATAR STATUS INDICATOR
+// ==========================================
+
+function updateMyAvatarIndicator(status) {
+    const avatar = document.getElementById("avatar");
+    if (!avatar) return;
+
+    let indicator = avatar.querySelector(
+        ".avatar-status-indicator"
+    );
+
+    if (!indicator) {
+        indicator = document.createElement("span");
+        indicator.className = "avatar-status-indicator";
+        avatar.appendChild(indicator);
+    }
+
+    indicator.innerHTML = getStatusSVG(status);
+}
+
+
+// ==========================================
+// OPEN FILE SELECTOR
+// ==========================================
+
+
+
+
+// ==========================================
+// UPLOAD PROFILE PICTURE
+// ==========================================
+
+async function uploadAvatar(file) {
+    if (!currentUser) {
+        notify("Please log in first.");
+        return;
+    }
+
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        notify("Only JPG, PNG and WEBP images are allowed.");
+        return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+        notify("Image must be smaller than 2 MB.");
+        return;
+    }
+
+    // Verify session
+    const { data: sessionData, error: sessionError } =
+        await supabaseClient.auth.getSession();
+
+    if (sessionError || !sessionData.session ||
+        sessionData.session.user.id !== currentUser.id) {
+        notify("Your session has expired. Please log in again.");
+        console.error("Avatar session error:", sessionError);
+        return;
+    }
+
+    // Generate a unique filename
+    const extension = file.type.split("/")[1];
+    const filePath =
+        `${currentUser.id}/${crypto.randomUUID()}.${extension}`;
+
+    // Upload image
+    const { error: uploadError } = await supabaseClient.storage
+        .from("avatars")
+        .upload(filePath, file, {
+            contentType: file.type,
+            cacheControl: "3600",
+            upsert: false
+        });
+
+    if (uploadError) {
+        console.error("Avatar upload error:", uploadError);
+        notify("Could not upload profile picture.");
+        return;
+    }
+
+    // Get public image URL
+    const { data: publicData } = supabaseClient.storage
+        .from("avatars")
+        .getPublicUrl(filePath);
+
+    const avatarUrl = publicData.publicUrl;
+
+    // Save URL to profile
+    const { error: updateError } = await supabaseClient
+        .from("profiles")
+        .update({
+            avatar_url: avatarUrl
+        })
+        .eq("id", currentUser.id);
+
+    if (updateError) {
+        console.error("Avatar profile update error:", updateError);
+        notify("Picture uploaded, but profile update failed.");
+        return;
+    }
+
+    // Update account avatar
+    const avatar = document.getElementById("avatar");
+
+    avatar.style.backgroundImage = `url("${avatarUrl}")`;
+    avatar.style.backgroundSize = "cover";
+    avatar.style.backgroundPosition = "center";
+    avatar.style.backgroundRepeat = "no-repeat";
+    avatar.textContent = "";
+
+    // Preserve status indicator
+    updateMyAvatarIndicator(
+        currentUser.user_metadata?.user_status || "online"
+    );
+
+    notify("Profile picture updated!");
+}
+
+
+// ==========================================
+// FILE INPUT LISTENER
+// ==========================================
+
+document.getElementById("avatarUpload").addEventListener(
+    "change",
+    event => {
+        const file = event.target.files[0];
+
+        if (file) {
+            uploadAvatar(file);
+        }
+
+        event.target.value = "";
+    }
+);
+
+// ==========================================
+// PROFILE POPUP
+// ==========================================
+
+function toggleProfilePopup() {
+    const popup = document.getElementById("profilePopup");
+
+    if (!popup) return;
+
+    if (popup.classList.contains("show")) {
+        closeProfilePopup();
+    } else {
+        syncProfilePopup();
+        popup.classList.add("show");
+    }
+}
+
+function closeProfilePopup() {
+    document.getElementById("profilePopup")
+        ?.classList.remove("show");
+}
+
+
+// ==========================================
+// UPDATE PROFILE POPUP INFORMATION
+// ==========================================
+
+async function syncProfilePopup() {
+    if (!currentUser) return;
+
+    const popupAvatar =
+        document.getElementById("profilePopupAvatar");
+
+    const displayName =
+        document.getElementById("bottomUsername")?.textContent || "WeYap User";
+
+    const username =
+        currentUser.user_metadata?.username || "";
+
+    const { data, error } = await supabaseClient
+        .from("profiles")
+        .select("avatar_url, custom_status")
+        .eq("id", currentUser.id)
+        .single();
+
+    if (error) {
+        console.error("Profile popup loading error:", error);
+    }
+
+    const avatarUrl = data?.avatar_url;
+
+    document.getElementById("profilePopupName").textContent =
+        displayName;
+
+    document.getElementById("profilePopupUsername").textContent =
+        username ? "@" + username : "";
+
+    document.getElementById("profilePopupCustomStatus").textContent =
+        data?.custom_status || "";
+
+    if (avatarUrl) {
+        popupAvatar.style.backgroundImage =
+            `url("${avatarUrl}")`;
+
+        popupAvatar.textContent = "";
+    } else {
+        popupAvatar.style.backgroundImage = "none";
+        popupAvatar.textContent =
+            displayName.charAt(0).toUpperCase();
+    }
+}
+
+
+// ==========================================
+// PROFILE ACTIONS
+// ==========================================
+
+function openEditProfile() {
+    closeProfilePopup();
+
+    const uploadInput =
+        document.getElementById("avatarUpload");
+
+    if (uploadInput) {
+        uploadInput.click();
+    }
+}
+
+function openStatusFromProfile() {
+    closeProfilePopup();
+    openStatusEditor();
+}
+
+
+// ==========================================
+// CLOSE POPUP WHEN CLICKING OUTSIDE
+// ==========================================
+
+document.addEventListener("click", function(event) {
+    const popup = document.getElementById("profilePopup");
+    const account = document.querySelector(".account-panel");
+
+    if (!popup || !account) return;
+
+    if (
+        !popup.contains(event.target) &&
+        !account.contains(event.target)
+    ) {
+        closeProfilePopup();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeProfilePopup();
+    }
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | WeYap</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #18241e;
+    color: #f5f3e9;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 30%, #71876b 0%, transparent 35%),
+        radial-gradient(circle at 85% 75%, #26372d 0%, transparent 40%),
+        #18241e;
+    z-index: -1;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #a7b99b;
+    border-radius: 50%;
+    opacity: .45;
+    box-shadow: 0 0 12px #a7b99b;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 100px;
+    padding: 0 55px;
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    color: #f5f3e9;
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #a7b99b;
+}
+
+/* LOGIN CARD */
+
+.login-wrapper {
+    min-height: calc(100vh - 100px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px 70px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 930px;
+    background: #f5f3e9;
+    color: #18241e;
+    border-radius: 15px;
+    padding: 45px 38px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 45px;
+    box-shadow: 0 20px 70px rgba(0,0,0,.25);
+}
+
+/* FORM */
+
+.login-form {
+    width: 100%;
+}
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-heading h1 {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.login-heading p {
+    margin-top: 10px;
+    color: #71876b;
+    font-size: 15px;
+}
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 51px;
+    padding: 0 15px;
+    border: 1.5px solid #d7dccc;
+    border-radius: 9px;
+    outline: none;
+    font-size: 15px;
+    background: #ffffff;
+    color: #18241e;
+    transition: .2s;
+}
+
+.form-group input:focus {
+    border-color: #71876b;
+    box-shadow: 0 0 0 3px rgba(113,135,107,.15);
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 50px;
+}
+
+.show-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #71876b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.forgot {
+    display: inline-block;
+    margin-top: 9px;
+    font-size: 14px;
+    color: #71876b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot:hover,
+.register a:hover {
+    text-decoration: underline;
+}
+
+/* LOGIN BUTTON */
+
+.login-btn {
+    width: 100%;
+    height: 51px;
+    border: none;
+    border-radius: 9px;
+    background: #71876b;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .25s;
+    margin-top: 5px;
+}
+
+.login-btn:hover {
+    background: #526b4e;
+    transform: translateY(-2px);
+}
+
+.register {
+    margin-top: 17px;
+    font-size: 14px;
+    color: #71876b;
+}
+
+.register a {
+    color: #526b4e;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* QR LOGIN */
+
+.qr-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+}
+
+.qr-box {
+    width: 190px;
+    height: 190px;
+    background: #ffffff;
+    border: 9px solid white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.qr-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.qr-placeholder {
+    color: #71876b;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.qr-section h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.qr-section p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #71876b;
+    max-width: 240px;
+}
+
+.qr-section strong {
+    color: #18241e;
+}
+
+.qr-link {
+    color: #71876b;
+    font-size: 14px;
+    margin-top: 14px;
+    text-decoration: none;
+    font-weight: 650;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+
+    .navbar {
+        height: 75px;
+        padding: 0 22px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .login-wrapper {
+        padding: 20px 15px 40px;
+    }
+
+    .login-card {
+        grid-template-columns: 1fr;
+        padding: 30px 23px;
+        gap: 35px;
+    }
+
+    .login-heading h1 {
+        font-size: 24px;
+    }
+
+    .qr-section {
+        border-top: 1px solid #d7dccc;
+        padding-top: 30px;
+    }
+
+    .qr-box {
+        width: 155px;
+        height: 155px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="stars" id="stars"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="logo">We<span>Yap</span></a>
+</nav>
+
+<!-- LOGIN -->
+<main class="login-wrapper">
+
+    <div class="login-card">
+
+        <!-- LOGIN FORM -->
+        <div class="login-form">
+
+            <div class="login-heading">
+                <h1>Welcome back!</h1>
+                <p>We're so excited to see you again!</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label>Email or Username *</label>
+                    <input
+    type="text"
+    id="loginIdentifier"
+    placeholder="Enter your email or username"
+    required
+>
+                </div>
+
+                <div class="form-group">
+                    <label>Password *</label>
+
+                    <div class="password-box">
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            onclick="togglePassword()"
+                        >SHOW</button>
+                    </div>
+
+                    <a href="forgot-password.html" class="forgot">
+                        Forgot your password?
+                    </a>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Log In
+                </button>
+
+                <div id="loginMessage" style="
+    display:none;
+    margin-top:15px;
+    padding:12px;
+    border-radius:8px;
+    font-size:13px;
+    line-height:1.5;
+    text-align:center;
+"></div>
+
+                <div class="register">
+                    Need an account?
+                    <a href="register.html">Register</a>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- QR LOGIN -->
+        <div class="qr-section">
+
+            <div class="qr-box">
+                <span class="qr-placeholder">
+                    QR CODE
+                </span>
+            </div>
+
+            <h2>Log in with QR Code</h2>
+
+            <p>
+                Scan this with the
+                <strong>WeYap mobile app</strong>
+                to log in instantly.
+            </p>
+
+            <a href="#" class="qr-link">
+                Or sign in with a passkey
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+
+
+/* SHOW PASSWORD */
+
+function togglePassword() {
+    const password = document.getElementById("password");
+    const button = document.querySelector(".show-password");
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "HIDE";
+    } else {
+        password.type = "password";
+        button.textContent = "SHOW";
+    }
+}
+
+/* BACKGROUND STARS */
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 65; i++) {
+    const star = document.createElement("div");
+
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.opacity = Math.random() * 0.5 + 0.1;
+
+    stars.appendChild(star);
+}
+
+
+/* SUPABASE LOGIN */
+
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+const loginButton = loginForm.querySelector(".login-btn");
+
+loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const identifier = document
+        .getElementById("loginIdentifier")
+        .value.trim();
+
+    const password = document
+        .getElementById("password")
+        .value;
+
+    loginMessage.style.display = "block";
+    loginMessage.style.color = "#71876b";
+    loginMessage.textContent = "Logging in...";
+
+    loginButton.disabled = true;
+    loginButton.textContent = "Logging in...";
+
+    try {
+        // Call the username-login Edge Function
+        const { data, error } = await supabaseClient.functions.invoke(
+            "username-login",
+            {
+                body: {
+                    identifier: identifier,
+                    password: password
+                }
+            }
+        );
+
+        if (error) throw error;
+
+        if (!data || !data.access_token || !data.refresh_token) {
+            throw new Error(
+                data?.error || "Invalid username/email or password."
+            );
+        }
+
+        // Save the authenticated session
+        const { error: sessionError } =
+            await supabaseClient.auth.setSession({
+                access_token: data.access_token,
+                refresh_token: data.refresh_token
+            });
+
+        if (sessionError) throw sessionError;
+
+        loginMessage.style.color = "#526b4e";
+        loginMessage.textContent =
+            "Login successful! Redirecting...";
+
+        window.location.href = "/channels/@me";
+
+    
+} catch (error) {
+    console.error("Login error:", error);
+    if (error.context instanceof Response) {
+    const result = await error.context.clone().json();
+    console.log("LOGIN DEBUG:", result);
+}
+
+    let errorMessage = error.message;
+
+    if (error.context instanceof Response) {
+        const response = await error.context.clone().json().catch(() => null);
+
+        if (response?.error) {
+            errorMessage = response.error;
+        }
+    }
+
+    loginMessage.style.color = "#c0392b";
+    loginMessage.textContent =
+        errorMessage || "Login failed. Please try again.";
+
+    loginButton.disabled = false;
+    loginButton.textContent = "Log In";
+}
+
+});
+
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up | WeYap</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #18241e;
+    --cream: #f5f3e9;
+    --sage: #a7b99b;
+    --green: #71876b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 90px 16px 30px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 650px;
+    height: 650px;
+    background: radial-gradient(circle, #71876b55, transparent 70%);
+    top: -250px;
+    left: -200px;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, #a7b99b33, transparent 70%);
+    bottom: -250px;
+    right: -150px;
+    pointer-events: none;
+}
+
+.logo {
+    position: absolute;
+    top: 30px;
+    left: 45px;
+    font-size: 27px;
+    font-weight: 900;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: var(--sage);
+}
+
+.register-wrapper {
+    width: 100%;
+    max-width: 490px;
+    position: relative;
+    z-index: 2;
+}
+
+.register-card {
+    background: #202e25;
+    border: 1px solid #71876b55;
+    border-radius: 18px;
+    padding: 38px 34px;
+    box-shadow: 0 20px 70px #00000040;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.heading p {
+    margin-top: 9px;
+    color: var(--sage);
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.required {
+    color: var(--sage);
+}
+
+input, select {
+    width: 100%;
+    height: 47px;
+    padding: 0 14px;
+    border: 1px solid #71876b66;
+    border-radius: 9px;
+    outline: none;
+    background: #18241e;
+    color: var(--cream);
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+input::placeholder {
+    color: #879587;
+}
+
+input:focus, select:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px #a7b99b20;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 48px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: var(--sage);
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.dob-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+select {
+    cursor: pointer;
+}
+
+.field-hint {
+    color: #a7b99b;
+    font-size: 11px;
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+.username-status {
+    font-size: 12px;
+    margin-top: 7px;
+    min-height: 15px;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.checkbox-group input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--green);
+    margin-top: 2px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--sage);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.terms {
+    color: #a7b99b;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.terms a, .login-link a {
+    color: var(--cream);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.submit-btn {
+    width: 100%;
+    height: 49px;
+    border: none;
+    border-radius: 9px;
+    background: var(--sage);
+    color: var(--bg);
+    font-size: 15px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.submit-btn:hover {
+    background: var(--cream);
+    transform: translateY(-2px);
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.message {
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #71876b30;
+    color: var(--cream);
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 24px;
+    color: var(--sage);
+    font-size: 13px;
+}
+
+.login-link a {
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .logo {
+        top: 20px;
+        left: 20px;
+        font-size: 23px;
+    }
+
+    .register-card {
+        padding: 30px 22px;
+    }
+
+    .heading h1 {
+        font-size: 25px;
+    }
+
+    .dob-fields {
+        gap: 6px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<a href="/" class="logo">We<span>Yap</span></a>
+
+<div class="register-wrapper">
+<div class="register-card">
+
+    <div class="heading">
+        <h1>Create an account</h1>
+        <p>Join WeYap. Your people are here.</p>
+    </div>
+
+    <form id="registerForm">
+
+        <div class="form-group">
+            <label for="email">Email <span class="required">*</span></label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="displayName">Display Name</label>
+            <input
+                type="text"
+                id="displayName"
+                placeholder="How should we call you?"
+                maxlength="32"
+                autocomplete="nickname"
+            >
+            <p class="field-hint">
+                This is the name people will see. You can use spaces and special characters.
+            </p>
+        </div>
+
+        <div class="form-group">
+            <label for="username">Username <span class="required">*</span></label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Choose a unique username"
+                minlength="2"
+                maxlength="32"
+                autocomplete="username"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+            >
+            <p class="field-hint">
+                2–32 characters. Only lowercase letters, numbers, periods and underscores.
+            </p>
+            <div class="username-status" id="usernameStatus"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password <span class="required">*</span></label>
+
+            <div class="password-wrapper">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Create a password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="toggle-password"
+                    id="togglePassword"
+                    aria-label="Show password"
+                >◉</button>
+            </div>
+
+            <p class="field-hint">Your password must be at least 8 characters.</p>
+        </div>
+
+        <div class="form-group">
+            <label>Date of Birth <span class="required">*</span></label>
+
+            <div class="dob-fields">
+                <select id="month" required>
+                    <option value="">Month</option>
+                    <option value="01">January</option>
+                    <option value="02">February</option>
+                    <option value="03">March</option>
+                    <option value="04">April</option>
+                    <option value="05">May</option>
+                    <option value="06">June</option>
+                    <option value="07">July</option>
+                    <option value="08">August</option>
+                    <option value="09">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+
+                <select id="day" required>
+                    <option value="">Day</option>
+                </select>
+
+                <select id="year" required>
+                    <option value="">Year</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="checkbox-group">
+            <input type="checkbox" id="updates">
+            <label for="updates">
+                It's okay to send me WeYap updates, tips and special announcements.
+                You can opt out anytime.
+            </label>
+        </div>
+
+        <p class="terms">
+            By clicking "Create Account", you agree to WeYap's
+            <a href="#">Terms of Service</a> and
+            <a href="#">Privacy Policy</a>.
+        </p>
+
+        <button type="submit" class="submit-btn">
+            Create Account
+        </button>
+
+        <div class="message" id="message"></div>
+
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="/login.html">Log in</a>
+    </div>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/supabase.js"></script>
+
+<script>
+
+// ELEMENTS
+const registerForm = document.getElementById("registerForm");
+const message = document.getElementById("message");
+const submitButton = registerForm.querySelector(".submit-btn");
+
+const usernameInput = document.getElementById("username");
+const usernameStatus = document.getElementById("usernameStatus");
+
+const passwordInput = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+
+// DATE SELECTORS
+const monthSelect = document.getElementById("month");
+const daySelect = document.getElementById("day");
+const yearSelect = document.getElementById("year");
+
+for (let i = 1; i <= 31; i++) {
+    const option = document.createElement("option");
+    option.value = String(i).padStart(2, "0");
+    option.textContent = i;
+    daySelect.appendChild(option);
+}
+
+const currentYear = new Date().getFullYear();
+
+for (let i = currentYear; i >= currentYear - 100; i--) {
+    const option = document.createElement("option");
+    option.value = i;
+    option.textContent = i;
+    yearSelect.appendChild(option);
+}
+
+// PASSWORD VISIBILITY
+togglePassword.addEventListener("click", () => {
+    const hidden = passwordInput.type === "password";
+
+    passwordInput.type = hidden ? "text" : "password";
+
+    togglePassword.setAttribute(
+        "aria-label",
+        hidden ? "Hide password" : "Show password"
+    );
+});
+
+// USERNAME FORMATTING
+usernameInput.addEventListener("input", () => {
+    const position = usernameInput.selectionStart;
+
+    usernameInput.value = usernameInput.value
+        .toLowerCase()
+        .replace(/[^a-z0-9._]/g, "");
+
+    usernameInput.setSelectionRange(position, position);
+
+    validateUsername();
+});
+
+// USERNAME VALIDATION
+function validateUsername() {
+    const username = usernameInput.value.trim();
+
+    if (!username) {
+        usernameStatus.textContent = "";
+        return false;
+    }
+
+    if (username.length < 2 || username.length > 32) {
+        usernameStatus.style.color = "#ff9999";
+        usernameStatus.textContent = "Username must be 2–32 characters.";
+        return false;
+    }
+
+    if (!/^(?=.*[a-z])[a-z0-9._]+$/.test(username)) {
+        usernameStatus.style.color = "#ff9999";
+        usernameStatus.textContent =
+            "Username must contain at least one letter. Numbers, periods and underscores are allowed.";
+        return false;
+    }
+
+    if (username.includes("..")) {
+        usernameStatus.style.color = "#ff9999";
+        usernameStatus.textContent = "Usernames cannot contain consecutive periods.";
+        return false;
+    }
+
+    usernameStatus.style.color = "#a7b99b";
+    usernameStatus.textContent = "Username format looks good.";
+    return true;
+}
+
+// VALIDATE DATE
+function validateBirthDate() {
+    const month = monthSelect.value;
+    const day = daySelect.value;
+    const year = yearSelect.value;
+
+    if (!month || !day || !year) {
+        return null;
+    }
+
+    const date = new Date(
+        Number(year),
+        Number(month) - 1,
+        Number(day)
+    );
+
+    if (
+        date.getFullYear() !== Number(year) ||
+        date.getMonth() !== Number(month) - 1 ||
+        date.getDate() !== Number(day) ||
+        date > new Date()
+    ) {
+        return null;
+    }
+
+    return `${year}-${month}-${day}`;
+}
+
+// MESSAGE HELPER
+function showMessage(text, color = "#f5f3e9") {
+    message.style.display = "block";
+    message.style.color = color;
+    message.textContent = text;
+}
+
+// CHECK USERNAME AVAILABILITY
+async function checkUsername(username) {
+    const { data, error } = await supabaseClient
+        .rpc("check_username_available", {
+            requested_username: username
+        });
+
+    if (error) {
+        throw error;
+    }
+
+    return data === true;
+}
+
+// REGISTRATION
+registerForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const displayName =
+        document.getElementById("displayName").value.trim();
+
+    const username = usernameInput.value.trim().toLowerCase();
+    const password = passwordInput.value;
+
+    const dateOfBirth = validateBirthDate();
+
+    if (!validateUsername()) {
+        showMessage("Please enter a valid username.", "#ff9999");
+        usernameInput.focus();
+        return;
+    }
+
+    if (password.length < 8) {
+        showMessage("Your password must be at least 8 characters.", "#ff9999");
+        passwordInput.focus();
+        return;
+    }
+
+    if (displayName.length > 32) {
+        showMessage("Display name cannot exceed 32 characters.", "#ff9999");
+        return;
+    }
+
+    if (!dateOfBirth) {
+        showMessage("Please enter a valid date of birth.", "#ff9999");
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Checking username...";
+    showMessage("Checking username availability...");
+
+    try {
+        // CHECK IF USERNAME IS AVAILABLE
+        const available = await checkUsername(username);
+
+        if (!available) {
+            showMessage(
+                "That username is already taken. Please choose another.",
+                "#ff9999"
+            );
+
+            usernameStatus.style.color = "#ff9999";
+            usernameStatus.textContent = "Username is already taken.";
+
+            usernameInput.focus();
+            return;
+        }
+
+        // CREATE ACCOUNT
+        submitButton.textContent = "Creating account...";
+        showMessage("Creating your WeYap account...");
+
+        const { data, error } = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+
+            options: {
+                data: {
+                    username: username,
+                    display_name: displayName || username,
+                    date_of_birth: dateOfBirth
+                }
+            }
+        });
+
+        if (error) {
+            throw error;
+        }
+
+        showMessage(
+            data.session
+                ? "Account created! Redirecting to login..."
+                : "Account created! Please verify your email. Redirecting to login...",
+            "#a7b99b"
+        );
+
+        registerForm.reset();
+        usernameStatus.textContent = "";
+
+        setTimeout(() => {
+            window.location.href = "/login.html";
+        }, data.session ? 1500 : 2500);
+
+    } catch (error) {
+        console.error("Registration error:", error);
+
+        let errorText = error.message || "Something went wrong.";
+
+if (
+    errorText.toLowerCase().includes("already registered") ||
+    errorText.toLowerCase().includes("already exists") ||
+    errorText.toLowerCase().includes("user already registered")
+) {
+    errorText = "This email is already registered. Please log in instead.";
+}
+
+        if (
+            errorText.toLowerCase().includes("duplicate") ||
+            errorText.toLowerCase().includes("unique") ||
+            errorText.toLowerCase().includes("profiles_username")
+        ) {
+            errorText = "That username is already taken. Please choose another.";
+        }
+
+        showMessage(errorText, "#ff9999");
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Create Account";
+    }
+});
+
+</script>
+
+</body>
+</html>
