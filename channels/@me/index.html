@@ -586,6 +586,23 @@ button {
     flex-wrap: wrap;
 }
 
+.request-actions .user-result-action {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.request-actions .user-result-action svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
 .request-actions button:last-child {
     background: #596b58;
     color: var(--cream);
@@ -2908,15 +2925,29 @@ row.appendChild(info);
 
             if (friend.request_direction === "received") {
                 const accept = document.createElement("button");
+                accept.type = "button";
                 accept.className = "user-result-action";
-                accept.textContent = "Accept";
+                accept.title = "Accept friend request";
+                accept.setAttribute("aria-label", "Accept friend request");
+                accept.innerHTML = `
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                `;
 
                 accept.onclick = () =>
                     respondToRequest(friend.request_id, "accepted");
 
                 const reject = document.createElement("button");
+                reject.type = "button";
                 reject.className = "user-result-action";
-                reject.textContent = "Reject";
+                reject.title = "Reject friend request";
+                reject.setAttribute("aria-label", "Reject friend request");
+                reject.innerHTML = `
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                `;
 
                 reject.onclick = () =>
                     respondToRequest(friend.request_id, "rejected");
