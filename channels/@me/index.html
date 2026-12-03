@@ -2798,10 +2798,18 @@ row.appendChild(info);
                     return;
                 }
 
+                const conversationId = normalizeConversationId(data);
+
+                if (!conversationId) {
+                    console.error("open_dm returned an invalid conversation ID:", data);
+                    notify("Could not open this conversation. Please try again.");
+                    return;
+                }
+
                 await loadConversations();
 
-                openConversation(
-                    data,
+                await openConversation(
+                    conversationId,
                     friend.display_name || friend.username
                 );
             };
@@ -3300,11 +3308,27 @@ indicator.innerHTML = getStatusSVG(status);
         info.append(name, last);
         item.append(avatar, info);
 
-        item.addEventListener("click", () => {
+        item.setAttribute("role", "button");
+        item.setAttribute("tabindex", "0");
+        item.setAttribute(
+            "aria-label",
+            "Open conversation with " +
+                (conversation.display_name || conversation.username || "friend")
+        );
+
+        const openThisConversation = () => {
             openConversation(
                 conversation.conversation_id,
                 conversation.display_name || conversation.username
             );
+        };
+
+        item.addEventListener("click", openThisConversation);
+        item.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openThisConversation();
+            }
         });
 
         dmList.appendChild(item);
@@ -3345,38 +3369,115 @@ function subscribeToDmListUpdates() {
 // OPEN CONVERSATION
 // ==========================================
 
+function normalizeConversationId(value) {
+    if (Array.isArray(value)) {
+        return normalizeConversationId(value[0]);
+    }
+
+    if (typeof value === "string") {
+        return value.trim();
+    }
+
+    if (value && typeof value === "object") {
+        return normalizeConversationId(
+            value.conversation_id || value.id || value.open_dm
+        );
+    }
+
+    return "";
+}
+
+
 async function openConversation(conversationId, username) {
-    activeConversationId = conversationId;
+    const resolvedConversationId =
+        normalizeConversationId(conversationId);
+
+    if (!currentUser) {
+        notify("Please log in before opening a conversation.");
+        return;
+    }
+
+    if (!resolvedConversationId) {
+        console.error("Invalid conversation ID:", conversationId);
+        notify("Could not open this conversation. Please refresh and try again.");
+        return;
+    }
+
+    const chatPage = document.getElementById("chatPage");
+    const friendsPage = document.getElementById("friendsPage");
+    const otherPage = document.getElementById("otherPage");
+    const messageList = document.getElementById("messageList");
+    const messageInput = document.getElementById("messageInput");
+
+    if (!chatPage || !friendsPage || !otherPage || !messageList || !messageInput) {
+        console.error("Chat interface is missing required elements.");
+        notify("The chat interface could not be loaded.");
+        return;
+    }
+
+    activeConversationId = resolvedConversationId;
 
     cancelReply();
 
-    // Reset typing state
+    // Reset typing state for the conversation being opened.
     isTyping = false;
     clearTimeout(typingTimeout);
     typingUsers.clear();
 
-    // Subscribe to chat updates
-    subscribeToMessages(conversationId);
-    subscribeToReactionUpdates(conversationId);
-    subscribeToTyping(conversationId);
-
-    document.getElementById("friendsPage").style.display = "none";
-    document.getElementById("otherPage").style.display = "none";
-
-    const chatPage = document.getElementById("chatPage");
+    // Show the chat immediately so a subscription issue cannot leave
+    // the user looking at the Friends page.
+    friendsPage.style.display = "none";
+    otherPage.style.display = "none";
     chatPage.style.display = "flex";
 
-    document.getElementById("chatUsername").textContent = username;
-    document.getElementById("chatAvatar").textContent =
-        username.charAt(0).toUpperCase();
+    const safeUsername = username || "Friend";
+    document.getElementById("chatUsername").textContent = safeUsername;
 
-    document.getElementById("messageInput").value = "";
+    const chatAvatar = document.getElementById("chatAvatar");
+    chatAvatar.style.backgroundImage = "none";
+    chatAvatar.textContent = safeUsername.charAt(0).toUpperCase();
+
+    messageInput.value = "";
+    messageList.innerHTML =
+        '<p class="chat-empty">Loading messages...</p>';
 
     closeEmojiPicker();
+    updateTypingIndicator();
 
-    await loadMessages();
+    // Keep optional realtime features from preventing the chat from opening.
+    try {
+        subscribeToMessages(resolvedConversationId);
+    } catch (error) {
+        console.error("Message subscription error:", error);
+    }
 
-    document.getElementById("messageInput").focus();
+    try {
+        subscribeToReactionUpdates(resolvedConversationId);
+    } catch (error) {
+        console.error("Reaction subscription error:", error);
+    }
+
+    try {
+        subscribeToTyping(resolvedConversationId);
+    } catch (error) {
+        console.error("Typing subscription error:", error);
+    }
+
+    try {
+        await loadMessages();
+    } catch (error) {
+        console.error("Could not open conversation:", error);
+        if (activeConversationId === resolvedConversationId) {
+            messageList.innerHTML =
+                '<p class="chat-empty">Could not load messages. Please try again.</p>';
+            notify("Could not load this conversation.");
+        }
+        return;
+    }
+
+    if (activeConversationId === resolvedConversationId) {
+        messageInput.focus();
+    }
 }
 
 
