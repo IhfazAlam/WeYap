@@ -1948,6 +1948,122 @@ emoji-picker {
     color: var(--muted);
     cursor: not-allowed;
 }
+.edit-profile-section-title {
+    margin: 25px 0 5px;
+    color: var(--sage);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.edit-profile-banner-preview {
+    height: 112px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: linear-gradient(135deg, #71876b, #26352b);
+    background-position: center;
+    background-size: cover;
+}
+
+.edit-profile-banner-preview span {
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: rgba(0,0,0,.45);
+    color: #fff;
+    font-size: 11px;
+}
+
+.edit-profile-field textarea {
+    width: 100%;
+    min-height: 104px;
+    resize: vertical;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: #18241e;
+    color: var(--cream);
+    font: inherit;
+    font-size: 13px;
+}
+
+.edit-profile-field textarea:focus,
+.edit-profile-field select:focus {
+    border-color: var(--sage);
+}
+
+.edit-profile-field small {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.edit-profile-inline {
+    display: grid;
+    grid-template-columns: 1fr 64px;
+    align-items: center;
+    gap: 12px;
+}
+
+.edit-profile-inline input[type="color"] {
+    width: 64px;
+    height: 42px;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.edit-profile-preview-card {
+    margin-top: 22px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #26352b;
+}
+
+.edit-profile-preview-banner {
+    height: 65px;
+    background: linear-gradient(135deg, #71876b, #26352b);
+    background-position: center;
+    background-size: cover;
+}
+
+.edit-profile-preview-content {
+    padding: 0 13px 13px;
+}
+
+.edit-profile-preview-avatar {
+    width: 54px;
+    height: 54px;
+    margin-top: -27px;
+    border: 4px solid #26352b;
+    border-radius: 50%;
+    background: var(--green);
+    background-position: center;
+    background-size: cover;
+}
+
+.edit-profile-preview-content strong {
+    display: block;
+    margin-top: 8px;
+    color: var(--cream);
+    font-size: 13px;
+}
+
+.edit-profile-preview-content p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 11px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 
 .edit-profile-footer {
     display: flex;
@@ -2317,10 +2433,11 @@ emoji-picker {
         </header>
 
         <div class="edit-profile-body">
+            <div class="edit-profile-section-title">Profile Picture</div>
             <div class="edit-profile-avatar-row">
                 <div class="edit-profile-avatar" id="editProfileAvatar">W</div>
                 <div class="edit-profile-avatar-actions">
-                    <strong>Profile Picture</strong>
+                    <strong>Your Avatar</strong>
                     <button type="button" class="edit-profile-change-avatar"
                             onclick="document.getElementById('avatarUpload').click()">
                         Change Avatar
@@ -2329,6 +2446,21 @@ emoji-picker {
                 </div>
             </div>
 
+            <div class="edit-profile-section-title">Profile Banner</div>
+            <div class="edit-profile-banner-preview" id="editProfileBannerPreview">
+                <span>Banner preview</span>
+            </div>
+            <div class="edit-profile-avatar-actions" style="margin-top:10px">
+                <button type="button" class="edit-profile-change-avatar"
+                        onclick="document.getElementById('bannerUpload').click()">
+                    Change Banner
+                </button>
+                <span class="edit-profile-hint">JPG, PNG or WEBP · Maximum 5 MB</span>
+            </div>
+            <input type="file" id="bannerUpload"
+                   accept="image/png,image/jpeg,image/webp" hidden>
+
+            <div class="edit-profile-section-title">Profile Information</div>
             <label class="edit-profile-field">
                 <span>Display Name</span>
                 <input type="text" id="editDisplayName"
@@ -2340,6 +2472,38 @@ emoji-picker {
                 <span>Username</span>
                 <input type="text" id="editUsername" readonly>
             </label>
+
+            <label class="edit-profile-field">
+                <span>About Me</span>
+                <textarea id="editAboutMe" maxlength="190"
+                          placeholder="Tell people a little about yourself..."></textarea>
+                <small><span id="aboutMeCount">0</span>/190 characters</small>
+            </label>
+
+            <label class="edit-profile-field">
+                <span>Pronouns</span>
+                <input type="text" id="editPronouns" maxlength="40"
+                       placeholder="e.g. they/them">
+            </label>
+
+            <div class="edit-profile-section-title">Profile Appearance</div>
+            <label class="edit-profile-field">
+                <span>Profile Accent Color</span>
+                <div class="edit-profile-inline">
+                    <span class="edit-profile-hint">Choose a color for your profile preview.</span>
+                    <input type="color" id="editProfileColor" value="#a7b99b"
+                           aria-label="Profile accent color">
+                </div>
+            </label>
+
+            <div class="edit-profile-preview-card" id="editProfilePreviewCard">
+                <div class="edit-profile-preview-banner" id="editProfilePreviewBanner"></div>
+                <div class="edit-profile-preview-content">
+                    <div class="edit-profile-preview-avatar" id="editProfilePreviewAvatar"></div>
+                    <strong id="editProfilePreviewName">Your display name</strong>
+                    <p id="editProfilePreviewAbout">Your About Me will appear here.</p>
+                </div>
+            </div>
         </div>
 
         <footer class="edit-profile-footer">
@@ -5333,6 +5497,11 @@ async function openEditProfile() {
         metadata.display_name || metadata.username || "";
     document.getElementById("editUsername").value =
         metadata.username ? "@" + metadata.username : "Not set";
+    document.getElementById("editAboutMe").value = metadata.about_me || "";
+    document.getElementById("editPronouns").value = metadata.pronouns || "";
+    document.getElementById("editProfileColor").value =
+        /^#[0-9a-f]{6}$/i.test(metadata.profile_color || "")
+            ? metadata.profile_color : "#a7b99b";
 
     const { data, error } = await supabaseClient
         .from("profiles")
@@ -5340,28 +5509,93 @@ async function openEditProfile() {
         .eq("id", currentUser.id)
         .single();
 
-    if (error) {
-        console.error("Edit profile loading error:", error);
-    }
-
+    if (error) console.error("Edit profile loading error:", error);
     if (data?.display_name) {
         document.getElementById("editDisplayName").value = data.display_name;
     }
 
+    const avatarUrl = data?.avatar_url || "";
     const avatar = document.getElementById("editProfileAvatar");
-    if (data?.avatar_url) {
-        avatar.style.backgroundImage = `url("${data.avatar_url}")`;
-        avatar.textContent = "";
-    } else {
-        avatar.style.backgroundImage = "none";
-        avatar.textContent = (
-            metadata.display_name || metadata.username || "W"
-        ).charAt(0).toUpperCase();
-    }
+    avatar.style.backgroundImage = avatarUrl ? `url("${avatarUrl}")` : "none";
+    avatar.textContent = avatarUrl ? "" :
+        (metadata.display_name || metadata.username || "W").charAt(0).toUpperCase();
 
+    const bannerUrl = metadata.banner_url || "";
+    const banner = document.getElementById("editProfileBannerPreview");
+    banner.style.backgroundImage = bannerUrl ? `url("${bannerUrl}")` : "";
+    document.getElementById("editProfilePreviewBanner").style.backgroundImage =
+        bannerUrl ? `url("${bannerUrl}")` : "";
+
+    document.getElementById("editProfilePreviewAvatar").style.backgroundImage =
+        avatarUrl ? `url("${avatarUrl}")` : "";
+    updateEditProfilePreview();
     modal.classList.add("show");
     document.getElementById("editDisplayName").focus();
 }
+
+function updateEditProfilePreview() {
+    const name = document.getElementById("editDisplayName").value.trim() || "Your display name";
+    const about = document.getElementById("editAboutMe").value.trim();
+    const color = document.getElementById("editProfileColor").value;
+    document.getElementById("editProfilePreviewName").textContent = name;
+    document.getElementById("editProfilePreviewAbout").textContent =
+        about || "Your About Me will appear here.";
+    document.getElementById("aboutMeCount").textContent =
+        document.getElementById("editAboutMe").value.length;
+    document.getElementById("editProfilePreviewCard").style.borderColor = color;
+    document.getElementById("editProfilePreviewName").style.color = color;
+}
+
+function closeEditProfile() {
+    document.getElementById("editProfileModal")?.classList.remove("show");
+}
+
+async function uploadProfileBanner(file) {
+    if (!currentUser || !file) return;
+    const allowed = ["image/jpeg", "image/png", "image/webp"];
+    if (!allowed.includes(file.type) || file.size > 5 * 1024 * 1024) {
+        notify("Choose a JPG, PNG or WEBP image smaller than 5 MB.");
+        return;
+    }
+
+    const extension = file.type.split("/")[1];
+    const path = `${currentUser.id}/banners/${crypto.randomUUID()}.${extension}`;
+    const { error } = await supabaseClient.storage.from("avatars").upload(path, file, {
+        contentType: file.type, cacheControl: "3600", upsert: false
+    });
+    if (error) {
+        console.error("Banner upload error:", error);
+        notify("Couldn't upload your banner. Check your Storage permissions.");
+        return;
+    }
+
+    const { data } = supabaseClient.storage.from("avatars").getPublicUrl(path);
+    const bannerUrl = data.publicUrl;
+    const { data: updated, error: updateError } = await supabaseClient.auth.updateUser({
+        data: { banner_url: bannerUrl }
+    });
+    if (updateError) {
+        console.error("Banner metadata update error:", updateError);
+        notify("Banner uploaded, but couldn't save its profile setting.");
+        return;
+    }
+    currentUser = updated.user;
+    document.getElementById("editProfileBannerPreview").style.backgroundImage =
+        `url("${bannerUrl}")`;
+    document.getElementById("editProfilePreviewBanner").style.backgroundImage =
+        `url("${bannerUrl}")`;
+    notify("Profile banner updated!");
+}
+
+document.getElementById("bannerUpload").addEventListener("change", event => {
+    const file = event.target.files?.[0];
+    if (file) uploadProfileBanner(file);
+    event.target.value = "";
+});
+
+["editDisplayName", "editAboutMe", "editProfileColor"].forEach(id => {
+    document.getElementById(id).addEventListener("input", updateEditProfilePreview);
+});
 
 function closeEditProfile() {
     document.getElementById("editProfileModal")?.classList.remove("show");
@@ -5372,6 +5606,9 @@ async function saveEditProfile() {
 
     const input = document.getElementById("editDisplayName");
     const displayName = input.value.trim();
+    const aboutMe = document.getElementById("editAboutMe").value.trim();
+    const pronouns = document.getElementById("editPronouns").value.trim();
+    const profileColor = document.getElementById("editProfileColor").value;
     const saveButton = document.getElementById("saveEditProfileButton");
 
     if (!displayName) {
@@ -5397,7 +5634,12 @@ async function saveEditProfile() {
         if (profileError) throw profileError;
 
         const { data, error: authError } = await supabaseClient.auth.updateUser({
-            data: { display_name: displayName }
+            data: {
+                display_name: displayName,
+                about_me: aboutMe,
+                pronouns,
+                profile_color: profileColor
+            }
         });
 
         if (authError) throw authError;
@@ -5406,6 +5648,7 @@ async function saveEditProfile() {
 
         document.getElementById("bottomUsername").textContent = displayName;
         document.getElementById("profilePopupName").textContent = displayName;
+        updateEditProfilePreview();
 
         closeEditProfile();
         notify("Profile updated!");
