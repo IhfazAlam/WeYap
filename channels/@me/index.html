@@ -2327,7 +2327,7 @@ emoji-picker {
 @media(max-width:1000px){.settings-content-layout{grid-template-columns:minmax(300px,1fr) 270px;gap:28px;padding:25px 24px 40px}}
 @media(max-width:760px){.edit-profile-dialog.weyap-settings-dialog{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.settings-sidebar{padding:8px 10px;border-right:0;border-bottom:1px solid var(--border)}.settings-brand{display:none}.settings-sidebar-scroll{display:flex;gap:5px;overflow-x:auto}.settings-nav-label,.settings-nav-divider,.settings-back-button{display:none}.settings-nav-item{width:auto;flex:0 0 auto;white-space:nowrap}.settings-page-header{height:62px;flex-basis:62px;padding:0 18px}.settings-content-layout{display:block;padding:22px 16px 35px}.settings-preview-column{position:static;margin:8px 0 28px}.settings-savebar{padding:10px 15px}.settings-unsaved-hint{display:none}}
 
-</style>
+ .wy-icon{display:inline-block;vertical-align:middle;flex:0 0 auto;width:1.15em;height:1.15em;stroke:currentColor}.nav-icon .wy-icon{width:20px;height:20px}.page-title .wy-icon,.empty-icon .wy-icon,.big-icon .wy-icon{width:1.4em;height:1.4em}.settings-button .wy-icon{width:19px;height:19px}.profile-popup-action .wy-icon{width:16px;height:16px}\n</style>
 </head>
 
 <body>
@@ -2365,13 +2365,13 @@ emoji-picker {
 
             <button class="nav-item active" data-page="Friends"
                 onclick="showPage('Friends')">
-                <span class="nav-icon">♟</span>
+                <span class="nav-icon"><svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2z"/></svg></span>
                 Friends
             </button>
 
             <button class="nav-item" data-page="Nitro"
                 onclick="showPage('Nitro')">
-                <span class="nav-icon">✦</span>
+                <span class="nav-icon"><svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></svg></span>
                 Nitro
             </button>
 
@@ -2440,7 +2440,7 @@ emoji-picker {
         title="Settings"
         onclick="openEditProfile()">
 
-        ⚙
+        <svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9L16 21h-8l-.2-2.2a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9L8 3h8l.2 2.2a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1 0 1.9l1.4 1.1"/></svg>
 
     </button>
 
@@ -2504,7 +2504,7 @@ emoji-picker {
                 <button class="settings-nav-item" type="button" onclick="notify('Devices settings are coming soon.')"><span>▤</span> Devices</button>
                 <button class="settings-nav-item" type="button" onclick="notify('Connections settings are coming soon.')"><span>↗</span> Connections</button>
                 <div class="settings-nav-divider"></div><div class="settings-nav-label">BILLING SETTINGS</div>
-                <button class="settings-nav-item" type="button" onclick="notify('Subscriptions are coming soon.')"><span>✦</span> Subscriptions</button>
+                <button class="settings-nav-item" type="button" onclick="notify('Subscriptions are coming soon.')"><span><svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></svg></span> Subscriptions</button>
                 <button class="settings-nav-item" type="button" onclick="notify('Gift Inventory is coming soon.')"><span>♧</span> Gift Inventory</button>
             </div>
             <button class="settings-back-button" type="button" onclick="closeEditProfile()"><span>←</span><span><strong>ESC</strong><small>Back to WeYap</small></span></button>
@@ -2645,7 +2645,7 @@ emoji-picker {
         <header class="topbar">
 
             <div class="page-title">
-                <span id="titleIcon">♟</span>
+                <span id="titleIcon"><svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2z"/></svg></span>
                 <h2 id="pageTitle">Friends</h2>
             </div>
 
@@ -2708,7 +2708,7 @@ emoji-picker {
 
                     <div class="empty-friends" id="emptyFriends">
 
-                        <div class="empty-icon">♟</div>
+                        <div class="empty-icon"><svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2z"/></svg></div>
 
                         <h3 id="emptyTitle">It's quiet for now</h3>
 
@@ -2744,7 +2744,7 @@ emoji-picker {
         <section id="otherPage" class="simple-page" style="display:none">
 
             <div class="simple-page-inner">
-                <div class="big-icon" id="otherIcon">✦</div>
+                <div class="big-icon" id="otherIcon"><svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></svg></div>
                 <h2 id="otherTitle">Welcome to WeYap</h2>
                 <p id="otherDescription">
                     This section is ready for future features.
@@ -2782,7 +2782,7 @@ emoji-picker {
                     <span id="replyingToText"></span>
                 </div>
 
-                <button type="button" onclick="cancelReply()">✕</button>
+                <button type="button" onclick="cancelReply()"><svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
             </div>
 
             <form class="message-form" onsubmit="sendMessage(event)">
@@ -2938,14 +2938,14 @@ function showPage(page) {
     const otherPage = document.getElementById("otherPage");
 
     const icons = {
-        Friends: "♟",
-        Nitro: "✦",
+        Friends: "<svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2z"/></svg>",
+        Nitro: "<svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></svg>",
         Shop: "▣",
         Quests: "⚑"
     };
 
     document.getElementById("pageTitle").textContent = page;
-    document.getElementById("titleIcon").textContent = icons[page] || "✦";
+    document.getElementById("titleIcon").textContent = icons[page] || "<svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></svg>";
 
     document.getElementById("chatPage").style.display = "none";
 
@@ -2958,7 +2958,7 @@ function showPage(page) {
     friendsPage.style.display = "none";
     otherPage.style.display = "flex";
 
-    document.getElementById("otherIcon").textContent = icons[page] || "✦";
+    document.getElementById("otherIcon").innerHTML = icons[page] || "<svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></svg>";
     document.getElementById("otherTitle").textContent = page;
 
     const descriptions = {
@@ -4627,7 +4627,7 @@ function addMessageToChat(message) {
 
         // REACTION BUTTON
         const reactButton = document.createElement("button");
-        reactButton.textContent = "☺ React";
+        reactButton.innerHTML = "<svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.3 3 4 3 4-3 4-3M9 9h.01M15 9h.01"/></svg> React";
         reactButton.type = "button";
         reactButton.onclick = () => showReactionPicker(message.id);
 
