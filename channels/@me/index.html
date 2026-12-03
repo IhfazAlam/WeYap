@@ -1796,6 +1796,209 @@ emoji-picker {
 }
 
 /* =====================================
+   EDIT PROFILE PANEL
+===================================== */
+
+.edit-profile-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(0, 0, 0, .68);
+    backdrop-filter: blur(3px);
+}
+
+.edit-profile-overlay.show {
+    display: flex;
+    animation: profilePopupIn .16s ease;
+}
+
+.edit-profile-dialog {
+    width: 460px;
+    max-width: 100%;
+    max-height: min(680px, calc(100vh - 36px));
+    overflow-y: auto;
+    background: #202e25;
+    border: 1px solid rgba(245, 243, 233, .12);
+    border-radius: 14px;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, .5);
+}
+
+.edit-profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.edit-profile-header h2 {
+    font-size: 18px;
+}
+
+.edit-profile-close {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 24px;
+}
+
+.edit-profile-close:hover {
+    background: rgba(245, 243, 233, .08);
+    color: var(--cream);
+}
+
+.edit-profile-body {
+    padding: 22px;
+}
+
+.edit-profile-avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.edit-profile-avatar {
+    width: 86px;
+    height: 86px;
+    flex: 0 0 86px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 4px solid #344438;
+    border-radius: 50%;
+    background-color: var(--green);
+    background-position: center;
+    background-size: cover;
+    color: var(--cream);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.edit-profile-avatar-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.edit-profile-avatar-actions strong {
+    font-size: 14px;
+}
+
+.edit-profile-hint {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.edit-profile-change-avatar {
+    padding: 8px 12px;
+    border: 1px solid rgba(167, 185, 155, .4);
+    border-radius: 7px;
+    background: rgba(167, 185, 155, .12);
+    color: var(--cream);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.edit-profile-change-avatar:hover {
+    background: rgba(167, 185, 155, .22);
+}
+
+.edit-profile-field {
+    display: block;
+    margin-top: 18px;
+}
+
+.edit-profile-field > span {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--sage);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+.edit-profile-field input {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: #18241e;
+    color: var(--cream);
+    font-size: 14px;
+}
+
+.edit-profile-field input:focus {
+    border-color: var(--sage);
+}
+
+.edit-profile-field input[readonly] {
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.edit-profile-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 22px;
+    border-top: 1px solid var(--border);
+    background: rgba(0, 0, 0, .12);
+}
+
+.edit-profile-footer button {
+    min-height: 38px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.edit-profile-cancel {
+    background: transparent;
+    color: var(--cream);
+}
+
+.edit-profile-save {
+    background: var(--sage);
+    color: var(--bg);
+}
+
+.edit-profile-save:hover {
+    background: #b9c9ae;
+}
+
+.edit-profile-save:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+@media (max-width: 500px) {
+    .edit-profile-body {
+        padding: 18px;
+    }
+
+    .edit-profile-header,
+    .edit-profile-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+
+/* =====================================
    PROFILE POPUP
 ===================================== */
 
@@ -2100,6 +2303,53 @@ emoji-picker {
 
     </div>
 
+</div>
+
+<!-- EDIT PROFILE MODAL -->
+<div class="edit-profile-overlay" id="editProfileModal"
+     onclick="if (event.target === this) closeEditProfile()">
+    <section class="edit-profile-dialog" role="dialog"
+             aria-modal="true" aria-labelledby="editProfileTitle">
+        <header class="edit-profile-header">
+            <h2 id="editProfileTitle">Edit Profile</h2>
+            <button type="button" class="edit-profile-close"
+                    aria-label="Close" onclick="closeEditProfile()">×</button>
+        </header>
+
+        <div class="edit-profile-body">
+            <div class="edit-profile-avatar-row">
+                <div class="edit-profile-avatar" id="editProfileAvatar">W</div>
+                <div class="edit-profile-avatar-actions">
+                    <strong>Profile Picture</strong>
+                    <button type="button" class="edit-profile-change-avatar"
+                            onclick="document.getElementById('avatarUpload').click()">
+                        Change Avatar
+                    </button>
+                    <span class="edit-profile-hint">JPG, PNG or WEBP · Maximum 2 MB</span>
+                </div>
+            </div>
+
+            <label class="edit-profile-field">
+                <span>Display Name</span>
+                <input type="text" id="editDisplayName"
+                       maxlength="32" autocomplete="nickname"
+                       placeholder="Your display name">
+            </label>
+
+            <label class="edit-profile-field">
+                <span>Username</span>
+                <input type="text" id="editUsername" readonly>
+            </label>
+        </div>
+
+        <footer class="edit-profile-footer">
+            <button type="button" class="edit-profile-cancel"
+                    onclick="closeEditProfile()">Cancel</button>
+            <button type="button" class="edit-profile-save"
+                    id="saveEditProfileButton"
+                    onclick="saveEditProfile()">Save Changes</button>
+        </footer>
+    </section>
 </div>
 
 
@@ -4951,6 +5201,18 @@ async function uploadAvatar(file) {
     avatar.style.backgroundRepeat = "no-repeat";
     avatar.textContent = "";
 
+    const editPreview = document.getElementById("editProfileAvatar");
+    if (editPreview) {
+        editPreview.style.backgroundImage = `url("${avatarUrl}")`;
+        editPreview.textContent = "";
+    }
+
+    const popupAvatar = document.getElementById("profilePopupAvatar");
+    if (popupAvatar) {
+        popupAvatar.style.backgroundImage = `url("${avatarUrl}")`;
+        popupAvatar.textContent = "";
+    }
+
     // Preserve status indicator
     updateMyAvatarIndicator(
         currentUser.user_metadata?.user_status || "online"
@@ -4970,6 +5232,12 @@ document.getElementById("avatarUpload").addEventListener(
         const file = event.target.files[0];
 
         if (file) {
+            const preview = document.getElementById("editProfileAvatar");
+            if (preview) {
+                preview.style.backgroundImage = `url("${URL.createObjectURL(file)}")`;
+                preview.textContent = "";
+            }
+
             uploadAvatar(file);
         }
 
@@ -5054,14 +5322,99 @@ async function syncProfilePopup() {
 // PROFILE ACTIONS
 // ==========================================
 
-function openEditProfile() {
+async function openEditProfile() {
     closeProfilePopup();
 
-    const uploadInput =
-        document.getElementById("avatarUpload");
+    const modal = document.getElementById("editProfileModal");
+    if (!modal || !currentUser) return;
 
-    if (uploadInput) {
-        uploadInput.click();
+    const metadata = currentUser.user_metadata || {};
+    document.getElementById("editDisplayName").value =
+        metadata.display_name || metadata.username || "";
+    document.getElementById("editUsername").value =
+        metadata.username ? "@" + metadata.username : "Not set";
+
+    const { data, error } = await supabaseClient
+        .from("profiles")
+        .select("display_name, avatar_url")
+        .eq("id", currentUser.id)
+        .single();
+
+    if (error) {
+        console.error("Edit profile loading error:", error);
+    }
+
+    if (data?.display_name) {
+        document.getElementById("editDisplayName").value = data.display_name;
+    }
+
+    const avatar = document.getElementById("editProfileAvatar");
+    if (data?.avatar_url) {
+        avatar.style.backgroundImage = `url("${data.avatar_url}")`;
+        avatar.textContent = "";
+    } else {
+        avatar.style.backgroundImage = "none";
+        avatar.textContent = (
+            metadata.display_name || metadata.username || "W"
+        ).charAt(0).toUpperCase();
+    }
+
+    modal.classList.add("show");
+    document.getElementById("editDisplayName").focus();
+}
+
+function closeEditProfile() {
+    document.getElementById("editProfileModal")?.classList.remove("show");
+}
+
+async function saveEditProfile() {
+    if (!currentUser) return;
+
+    const input = document.getElementById("editDisplayName");
+    const displayName = input.value.trim();
+    const saveButton = document.getElementById("saveEditProfileButton");
+
+    if (!displayName) {
+        notify("Display name cannot be empty.");
+        input.focus();
+        return;
+    }
+
+    if (displayName.length > 32) {
+        notify("Display name must be 32 characters or fewer.");
+        return;
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    try {
+        const { error: profileError } = await supabaseClient
+            .from("profiles")
+            .update({ display_name: displayName })
+            .eq("id", currentUser.id);
+
+        if (profileError) throw profileError;
+
+        const { data, error: authError } = await supabaseClient.auth.updateUser({
+            data: { display_name: displayName }
+        });
+
+        if (authError) throw authError;
+
+        if (data?.user) currentUser = data.user;
+
+        document.getElementById("bottomUsername").textContent = displayName;
+        document.getElementById("profilePopupName").textContent = displayName;
+
+        closeEditProfile();
+        notify("Profile updated!");
+    } catch (error) {
+        console.error("Profile update error:", error);
+        notify("Couldn't update your profile. Please try again.");
+    } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "Save Changes";
     }
 }
 
