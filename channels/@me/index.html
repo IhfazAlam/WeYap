@@ -467,6 +467,21 @@ button {
     border-radius: 8px;
     gap: 12px;
     transition: background 0.18s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.user-result-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.user-result button {
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .friend-row:hover {
@@ -1872,7 +1887,32 @@ emoji-picker {
     color: #a7b99b;
     font-size: 22px;
 }
+.friend-search-wrapper {
+    display: block;
+    width: 100%;
+    margin-bottom: 18px;
+}
 
+.friend-search {
+    display: block !important;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    background: #202e25;
+    border: 1px solid rgba(245, 243, 233, 0.12);
+    border-radius: 8px;
+    color: #f5f3e9;
+    outline: none;
+    font-size: 14px;
+}
+
+.friend-search:focus {
+    border-color: #a7b99b;
+}
+
+.friend-search::placeholder {
+    color: #89978a;
+}
 </style>
 </head>
 
@@ -2171,13 +2211,16 @@ emoji-picker {
 
                 <div class="center-content">
 
-                    <input
-                        type="text"
-                        class="friend-search"
-                        placeholder="Search"
-                        id="friendSearch"
-                        oninput="searchFriends()"
-                    >
+                    <div class="friend-search-wrapper" id="friendSearchWrapper">
+    <input
+        type="text"
+        class="friend-search"
+        placeholder="Search by username..."
+        id="friendSearch"
+        autocomplete="off"
+        oninput="searchFriends()"
+    >
+</div>
 
                     <div class="list-heading" id="listHeading">
                         ONLINE — 0
@@ -2532,6 +2575,8 @@ function openAddFriend() {
     });
 
     const input = document.getElementById("friendSearch");
+
+    document.getElementById("friendSearchWrapper").style.display = "block";
 
     input.value = "";
     input.placeholder = "Search by username...";
