@@ -2377,13 +2377,13 @@ emoji-picker {
 
             <button class="nav-item" data-page="Shop"
                 onclick="showPage('Shop')">
-                <span class="nav-icon">▣</span>
+                <span class="nav-icon"><svg class="wy-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8z"/></svg></span>
                 Shop
             </button>
 
             <button class="nav-item" data-page="Quests"
                 onclick="showPage('Quests')">
-                <span class="nav-icon">⚑</span>
+                <span class="nav-icon"><svg class="wy-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V4m0 0c5-3 9 3 14 0v10c-5 3-9-3-14 0"/></svg></span>
                 Quests
             </button>
 
@@ -2470,7 +2470,7 @@ emoji-picker {
             class="profile-popup-action"
             onclick="openEditProfile()">
 
-            <span>✎</span>
+            <span><svg class="wy-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 16.5-.8 4.3 4.3-.8L20 7.5 16.5 4 4 16.5Z"/><path d="m14.5 6 3.5 3.5"/></svg></span>
             Edit Profile
 
         </button>
@@ -2498,14 +2498,14 @@ emoji-picker {
             <div class="settings-sidebar-scroll">
                 <div class="settings-nav-label">USER SETTINGS</div>
                 <button class="settings-nav-item" type="button" onclick="notify('My Account settings are coming soon.')"><span>◉</span> My Account</button>
-                <button class="settings-nav-item active" type="button"><span>▣</span> Profiles</button>
+                <button class="settings-nav-item active" type="button"><span><svg class="wy-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8z"/></svg></span> Profiles</button>
                 <button class="settings-nav-item" type="button" onclick="notify('Privacy & Safety settings are coming soon.')"><span>◇</span> Privacy & Safety</button>
                 <button class="settings-nav-item" type="button" onclick="notify('Authorized Apps settings are coming soon.')"><span>⌘</span> Authorized Apps</button>
                 <button class="settings-nav-item" type="button" onclick="notify('Devices settings are coming soon.')"><span>▤</span> Devices</button>
                 <button class="settings-nav-item" type="button" onclick="notify('Connections settings are coming soon.')"><span>↗</span> Connections</button>
                 <div class="settings-nav-divider"></div><div class="settings-nav-label">BILLING SETTINGS</div>
                 <button class="settings-nav-item" type="button" onclick="notify('Subscriptions are coming soon.')"><span><svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></svg></span> Subscriptions</button>
-                <button class="settings-nav-item" type="button" onclick="notify('Gift Inventory is coming soon.')"><span>♧</span> Gift Inventory</button>
+                <button class="settings-nav-item" type="button" onclick="notify('Gift Inventory is coming soon.')"><span><svg class="wy-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21v-8"/><path d="M12 13C5 13 4 8 4 4c6 0 9 3 8 9ZM12 16c0-6 4-9 9-9 0 5-2 9-9 9Z"/></svg></span> Gift Inventory</button>
             </div>
             <button class="settings-back-button" type="button" onclick="closeEditProfile()"><span>←</span><span><strong>ESC</strong><small>Back to WeYap</small></span></button>
         </aside>
@@ -2651,7 +2651,7 @@ emoji-picker {
 
             <div class="top-actions">
                 <button class="top-action" title="Inbox"
-                    onclick="notify('Your inbox is empty.')">▣</button>
+                    onclick="notify('Your inbox is empty.')"><svg class="wy-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8z"/></svg></button>
 
                 <button class="top-action" title="Help"
                     onclick="notify('Welcome to WeYap!')">?</button>
@@ -2938,14 +2938,14 @@ function showPage(page) {
     const otherPage = document.getElementById("otherPage");
 
     const icons = {
-        Friends: "<svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2z"/></svg>",
-        Nitro: "<svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></svg>",
-        Shop: "▣",
-        Quests: "⚑"
+        Friends: `<svg class="wy-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2z"/></svg>`,
+        Nitro: `<svg class="wy-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></svg>`,
+        Shop: `<svg class="wy-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8z"/></svg>`,
+        Quests: `<svg class="wy-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V4m0 0c5-3 9 3 14 0v10c-5 3-9-3-14 0"/></svg>`
     };
 
     document.getElementById("pageTitle").textContent = page;
-    document.getElementById("titleIcon").textContent = icons[page] || "<svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></svg>";
+    document.getElementById("titleIcon").innerHTML = icons[page] || "<svg class="wy-icon " viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></svg>";
 
     document.getElementById("chatPage").style.display = "none";
 
