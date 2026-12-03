@@ -586,6 +586,21 @@ button {
     flex-wrap: wrap;
 }
 
+.request-actions .user-result-action {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.request-actions .user-result-action svg {
+    width: 20px;
+    height: 20px;
+}
+
 .request-actions button:last-child {
     background: #596b58;
     color: var(--cream);
@@ -2909,14 +2924,34 @@ row.appendChild(info);
             if (friend.request_direction === "received") {
                 const accept = document.createElement("button");
                 accept.className = "user-result-action";
-                accept.textContent = "Accept";
+                accept.type = "button";
+                accept.title = "Accept";
+                accept.setAttribute("aria-label", "Accept");
+                accept.innerHTML = `
+                    <svg viewBox="0 0 24 24" width="20" height="20"
+                         fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="m5 12 4 4L19 6"></path>
+                    </svg>
+                `;
 
                 accept.onclick = () =>
                     respondToRequest(friend.request_id, "accepted");
 
                 const reject = document.createElement("button");
                 reject.className = "user-result-action";
-                reject.textContent = "Reject";
+                reject.type = "button";
+                reject.title = "Reject";
+                reject.setAttribute("aria-label", "Reject");
+                reject.innerHTML = `
+                    <svg viewBox="0 0 24 24" width="20" height="20"
+                         fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M18 6 6 18M6 6l12 12"></path>
+                    </svg>
+                `;
 
                 reject.onclick = () =>
                     respondToRequest(friend.request_id, "rejected");
