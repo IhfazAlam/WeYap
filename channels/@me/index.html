@@ -2373,6 +2373,7 @@ let activeTab = "Online";
 let isAddFriendMode = false;
 
 let messageSubscription = null;
+let dmListSubscription = null;
 let reactionChannel = null;
 let selectedReactionMessageId = null;
 
@@ -2425,6 +2426,7 @@ await initializePresence();
 
 await loadFriendData();
 await loadConversations();
+subscribeToDmListUpdates();
 
 document.getElementById("app").style.visibility = "visible";
 
@@ -3193,6 +3195,39 @@ async function loadConversations() {
         return;
     }
 
+    // Fetch the newest message for every conversation so the preview
+    // can show who sent it, even when the RPC only returns message text.
+    const conversationIds = data
+        .map(conversation => conversation.conversation_id)
+        .filter(Boolean);
+
+    const latestMessages = new Map();
+
+    if (conversationIds.length) {
+        const { data: messages, error: messagesError } = await supabaseClient
+            .from("messages")
+            .select("conversation_id, sender_id, content, created_at, deleted_at")
+            .in("conversation_id", conversationIds)
+            .order("created_at", { ascending: false });
+
+        if (messagesError) {
+            console.error("Latest DM preview loading error:", messagesError);
+        } else {
+            (messages || []).forEach(message => {
+                if (!latestMessages.has(message.conversation_id)) {
+                    latestMessages.set(message.conversation_id, message);
+                }
+            });
+        }
+    }
+
+    // Keep the most recently active conversations at the top.
+    data.sort((a, b) => {
+        const aTime = latestMessages.get(a.conversation_id)?.created_at || "";
+        const bTime = latestMessages.get(b.conversation_id)?.created_at || "";
+        return bTime.localeCompare(aTime);
+    });
+
     dmList.innerHTML = "";
 
     data.forEach(conversation => {
@@ -3246,8 +3281,21 @@ indicator.innerHTML = getStatusSVG(status);
 
         const last = document.createElement("div");
         last.className = "dm-last";
-        last.textContent =
-            conversation.last_message || "Start a conversation";
+        const latestMessage = latestMessages.get(conversation.conversation_id);
+        let preview = latestMessage
+            ? (latestMessage.deleted_at
+                ? "This message was deleted."
+                : (latestMessage.content || ""))
+            : (conversation.last_message || "Start a conversation");
+
+        if (latestMessage && !latestMessage.deleted_at &&
+            latestMessage.sender_id === currentUser.id) {
+            preview = "You: " + preview;
+        }
+
+        last.textContent = preview.length > 55
+            ? preview.slice(0, 52) + "..."
+            : preview;
 
         info.append(name, last);
         item.append(avatar, info);
@@ -3263,6 +3311,34 @@ indicator.innerHTML = getStatusSVG(status);
     });
 }
 
+
+
+// ==========================================
+// DIRECT MESSAGE LIST REALTIME
+// ==========================================
+
+function subscribeToDmListUpdates() {
+    if (dmListSubscription) {
+        supabaseClient.removeChannel(dmListSubscription);
+        dmListSubscription = null;
+    }
+
+    dmListSubscription = supabaseClient
+        .channel("dm-list-" + currentUser.id)
+        .on(
+            "postgres_changes",
+            {
+                event: "*",
+                schema: "public",
+                table: "messages"
+            },
+            () => {
+                // Refresh previews when either person sends, edits, or deletes a message.
+                loadConversations();
+            }
+        )
+        .subscribe();
+}
 
 
 // ==========================================
