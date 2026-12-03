@@ -556,6 +556,16 @@ button {
     pointer-events: auto;
 }
 
+/* Search-result actions must be visible without hovering the row. */
+.user-result .user-result-action {
+    opacity: 1;
+    pointer-events: auto;
+    width: auto;
+    min-width: 96px;
+    padding: 0 12px;
+    border-radius: 8px;
+}
+
 .user-result-action:hover {
     background: var(--cream);
 }
@@ -2387,8 +2397,8 @@ const username =
 
 document.getElementById("bottomUsername").textContent = username;
 
-document.getElementById("avatar").textContent =
-    username.charAt(0).toUpperCase();
+// loadMyAvatar() already sets the fallback initial when no image exists.
+// Do not overwrite an existing profile picture here.
 
 // Load saved status first
 await loadCurrentStatus();
