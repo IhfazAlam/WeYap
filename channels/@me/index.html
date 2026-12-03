@@ -2259,6 +2259,74 @@ emoji-picker {
 .friend-search::placeholder {
     color: #89978a;
 }
+
+/* Discord-inspired full-page settings layout for WeYap */
+.edit-profile-overlay{padding:0;background:#101812;backdrop-filter:none}
+.edit-profile-dialog.weyap-settings-dialog{width:100vw;height:100vh;max-width:none;max-height:100vh;display:grid;grid-template-columns:232px minmax(0,1fr);overflow:hidden;border:0;border-radius:0;background:#18241e;box-shadow:none}
+.settings-sidebar{display:flex;flex-direction:column;min-height:0;padding:22px 12px 14px;background:#142019;border-right:1px solid var(--border)}
+.settings-brand{display:flex;align-items:center;gap:10px;padding:0 12px 24px;color:var(--cream);font-size:17px;font-weight:800}
+.settings-brand-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--sage);color:#18241e;font-weight:900}
+.settings-sidebar-scroll{flex:1;overflow:auto}
+.settings-nav-label{padding:12px 12px 7px;color:#89978a;font-size:10px;font-weight:800;letter-spacing:1px}
+.settings-nav-item{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;margin:2px 0;border:0;border-radius:6px;background:transparent;color:#c3cdbf;text-align:left;font-size:13px;cursor:pointer}
+.settings-nav-item span{width:17px;color:#9baa96;text-align:center;font-size:15px}
+.settings-nav-item:hover{background:rgba(245,243,233,.06);color:var(--cream)}
+.settings-nav-item.active{background:rgba(167,185,155,.17);color:var(--cream);font-weight:700}
+.settings-nav-item.active span{color:var(--sage)}
+.settings-nav-divider{height:1px;margin:14px 8px;background:var(--border)}
+.settings-back-button{display:flex;align-items:center;gap:12px;padding:12px;border:0;border-radius:7px;background:rgba(245,243,233,.05);color:var(--cream);text-align:left;cursor:pointer}
+.settings-back-button>span:first-child{font-size:20px;color:var(--sage)}
+.settings-back-button span:last-child{display:flex;flex-direction:column;gap:2px}
+.settings-back-button strong{font-size:11px}.settings-back-button small{color:var(--muted);font-size:10px}
+.settings-main{min-width:0;min-height:0;display:flex;flex-direction:column}
+.settings-page-header{height:78px;flex:0 0 78px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;border-bottom:1px solid var(--border)}
+.settings-breadcrumb{margin-bottom:5px;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1.2px}
+.settings-breadcrumb span{padding:0 5px;color:var(--sage)}
+.settings-page-header h2{color:var(--cream);font-size:21px;font-weight:750}
+.settings-close{position:static;flex:0 0 34px}
+.settings-content-scroll{flex:1;min-height:0;overflow:auto}
+.settings-content-layout{width:min(1120px,100%);display:grid;grid-template-columns:minmax(360px,1fr) 310px;gap:54px;margin:0 auto;padding:30px 38px 50px}
+.settings-editor-column{min-width:0}.settings-intro{margin:0 0 28px;color:#c0cabc;font-size:13px}
+.settings-section{margin:0 0 27px}
+.settings-section>h3,.settings-preview-heading{margin:0 0 11px;color:#b6c4ae;font-size:11px;font-weight:800;letter-spacing:1px}
+.settings-field-card{padding:14px;border:1px solid rgba(245,243,233,.09);border-radius:8px;background:#202e25}
+.settings-field-card+.settings-field-card{margin-top:9px}
+.settings-field-heading{display:flex;justify-content:space-between;gap:12px;margin-bottom:9px}
+.settings-field-heading label{color:#dce3d7;font-size:10px;font-weight:800;letter-spacing:.7px}
+.settings-field-heading span{color:var(--muted);font-size:10px}
+.settings-field-card input:not([type=color]),.settings-field-card textarea{width:100%;border:1px solid rgba(245,243,233,.1);border-radius:5px;outline:none;background:#18241e;color:var(--cream);font:inherit;font-size:13px}
+.settings-field-card input:not([type=color]){height:39px;padding:0 11px}
+.settings-field-card input:focus,.settings-field-card textarea:focus{border-color:var(--sage)}
+.settings-field-card input[readonly]{color:#89978a}
+.settings-upload-card{display:flex;align-items:center;gap:18px;padding:17px;border:1px solid rgba(245,243,233,.09);border-radius:8px;background:#202e25}
+.settings-upload-copy{min-width:0}.settings-upload-copy strong,.settings-color-card strong{color:var(--cream);font-size:13px}
+.settings-upload-copy p,.settings-color-card p{margin:5px 0 10px;color:var(--muted);font-size:11px;line-height:1.5}
+.settings-banner-preview{height:145px;border-radius:8px}
+.settings-banner-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
+.settings-banner-actions>span{color:var(--muted);font-size:10px}
+.settings-field-card textarea{min-height:112px;padding:11px;resize:vertical}
+.settings-character-count{display:flex;justify-content:space-between;gap:10px;padding-top:8px;color:var(--muted);font-size:10px}
+.settings-character-count b{color:#cdd8c7;font-weight:600}
+.settings-color-card{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.settings-color-card p{margin-bottom:0}
+.settings-color-card input[type=color]{width:48px;height:38px;padding:3px;border:1px solid var(--border);border-radius:6px;background:#18241e;cursor:pointer}
+.settings-preview-column{position:sticky;top:28px;align-self:start;padding-top:4px}
+.settings-live-preview{overflow:hidden;border:1px solid rgba(245,243,233,.12);border-radius:10px;background:#202e25}
+.settings-live-preview .edit-profile-preview-banner{height:112px;border-radius:0}
+.settings-live-preview .edit-profile-preview-content{padding:0 17px 18px}
+.settings-live-preview .edit-profile-preview-avatar{width:76px;height:76px;margin-top:-34px;margin-bottom:10px;border:6px solid #202e25;border-radius:50%;background-color:#71876b}
+.settings-live-preview .edit-profile-preview-content>strong{display:block;color:var(--cream);font-size:17px}
+.settings-preview-username{margin:3px 0 0;color:var(--muted);font-size:11px}
+.settings-preview-divider{height:1px;margin:15px 0;background:var(--border)}
+.settings-preview-about-label{color:#a7b99b;font-size:9px;font-weight:800;letter-spacing:.8px}
+.settings-live-preview #editProfilePreviewAbout{margin:7px 0 0;color:#d4ddd0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.settings-preview-note{margin:12px 2px;color:var(--muted);font-size:10px;line-height:1.5}
+.settings-savebar{min-height:68px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 34px;border-top:1px solid var(--border);background:#202e25}
+.settings-savebar>div{display:flex;align-items:center;gap:10px}
+.settings-unsaved-hint{color:var(--muted);font-size:11px}
+@media(max-width:1000px){.settings-content-layout{grid-template-columns:minmax(300px,1fr) 270px;gap:28px;padding:25px 24px 40px}}
+@media(max-width:760px){.edit-profile-dialog.weyap-settings-dialog{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.settings-sidebar{padding:8px 10px;border-right:0;border-bottom:1px solid var(--border)}.settings-brand{display:none}.settings-sidebar-scroll{display:flex;gap:5px;overflow-x:auto}.settings-nav-label,.settings-nav-divider,.settings-back-button{display:none}.settings-nav-item{width:auto;flex:0 0 auto;white-space:nowrap}.settings-page-header{height:62px;flex-basis:62px;padding:0 18px}.settings-content-layout{display:block;padding:22px 16px 35px}.settings-preview-column{position:static;margin:8px 0 28px}.settings-savebar{padding:10px 15px}.settings-unsaved-hint{display:none}}
+
 </style>
 </head>
 
@@ -2370,7 +2438,7 @@ emoji-picker {
         class="settings-button"
         id="settingsButton"
         title="Settings"
-        onclick="notify('Settings will be added later.')">
+        onclick="openEditProfile()">
 
         ⚙
 
@@ -2424,95 +2492,64 @@ emoji-picker {
 <!-- EDIT PROFILE MODAL -->
 <div class="edit-profile-overlay" id="editProfileModal"
      onclick="if (event.target === this) closeEditProfile()">
-    <section class="edit-profile-dialog" role="dialog"
-             aria-modal="true" aria-labelledby="editProfileTitle">
-        <header class="edit-profile-header">
-            <h2 id="editProfileTitle">Edit Profile</h2>
-            <button type="button" class="edit-profile-close"
-                    aria-label="Close" onclick="closeEditProfile()">×</button>
-        </header>
-
-        <div class="edit-profile-body">
-            <div class="edit-profile-section-title">Profile Picture</div>
-            <div class="edit-profile-avatar-row">
-                <div class="edit-profile-avatar" id="editProfileAvatar">W</div>
-                <div class="edit-profile-avatar-actions">
-                    <strong>Your Avatar</strong>
-                    <button type="button" class="edit-profile-change-avatar"
-                            onclick="document.getElementById('avatarUpload').click()">
-                        Change Avatar
-                    </button>
-                    <span class="edit-profile-hint">JPG, PNG or WEBP · Maximum 2 MB</span>
+    <section class="edit-profile-dialog weyap-settings-dialog" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle">
+        <aside class="settings-sidebar">
+            <div class="settings-brand"><span class="settings-brand-mark">W</span><span>WeYap</span></div>
+            <div class="settings-sidebar-scroll">
+                <div class="settings-nav-label">USER SETTINGS</div>
+                <button class="settings-nav-item" type="button" onclick="notify('My Account settings are coming soon.')"><span>◉</span> My Account</button>
+                <button class="settings-nav-item active" type="button"><span>▣</span> Profiles</button>
+                <button class="settings-nav-item" type="button" onclick="notify('Privacy & Safety settings are coming soon.')"><span>◇</span> Privacy & Safety</button>
+                <button class="settings-nav-item" type="button" onclick="notify('Authorized Apps settings are coming soon.')"><span>⌘</span> Authorized Apps</button>
+                <button class="settings-nav-item" type="button" onclick="notify('Devices settings are coming soon.')"><span>▤</span> Devices</button>
+                <button class="settings-nav-item" type="button" onclick="notify('Connections settings are coming soon.')"><span>↗</span> Connections</button>
+                <div class="settings-nav-divider"></div><div class="settings-nav-label">BILLING SETTINGS</div>
+                <button class="settings-nav-item" type="button" onclick="notify('Subscriptions are coming soon.')"><span>✦</span> Subscriptions</button>
+                <button class="settings-nav-item" type="button" onclick="notify('Gift Inventory is coming soon.')"><span>♧</span> Gift Inventory</button>
+            </div>
+            <button class="settings-back-button" type="button" onclick="closeEditProfile()"><span>←</span><span><strong>ESC</strong><small>Back to WeYap</small></span></button>
+        </aside>
+        <div class="settings-main">
+            <header class="settings-page-header">
+                <div><div class="settings-breadcrumb">USER SETTINGS <span>/</span> PROFILES</div><h2 id="editProfileTitle">Profiles</h2></div>
+                <button type="button" class="edit-profile-close settings-close" aria-label="Close settings" onclick="closeEditProfile()">×</button>
+            </header>
+            <div class="settings-content-scroll">
+                <div class="settings-content-layout">
+                    <main class="settings-editor-column">
+                        <p class="settings-intro">Customize how you appear to other people across WeYap.</p>
+                        <section class="settings-section"><h3>PROFILE</h3>
+                            <div class="settings-field-card"><div class="settings-field-heading"><label for="editDisplayName">DISPLAY NAME</label><span>Shown on your profile</span></div><input type="text" id="editDisplayName" maxlength="32" autocomplete="nickname" placeholder="Your display name"></div>
+                            <div class="settings-field-card"><div class="settings-field-heading"><label for="editUsername">USERNAME</label><span>Your unique WeYap username</span></div><input type="text" id="editUsername" readonly></div>
+                        </section>
+                        <section class="settings-section"><h3>AVATAR</h3>
+                            <div class="settings-upload-card"><div class="edit-profile-avatar" id="editProfileAvatar">W</div><div class="settings-upload-copy"><strong>Profile Picture</strong><p>JPG, PNG or WEBP · Maximum 2 MB</p><button type="button" class="edit-profile-change-avatar" onclick="document.getElementById('avatarUpload').click()">Change Avatar</button></div></div>
+                        </section>
+                        <section class="settings-section"><h3>PROFILE BANNER</h3>
+                            <div class="edit-profile-banner-preview settings-banner-preview" id="editProfileBannerPreview"><span>Banner preview</span></div>
+                            <div class="settings-banner-actions"><span>JPG, PNG or WEBP · Maximum 5 MB</span><button type="button" class="edit-profile-change-avatar" onclick="document.getElementById('bannerUpload').click()">Change Banner</button></div>
+                            <input type="file" id="bannerUpload" accept="image/png,image/jpeg,image/webp" hidden>
+                        </section>
+                        <section class="settings-section"><h3>ABOUT ME</h3>
+                            <div class="settings-field-card"><textarea id="editAboutMe" maxlength="190" placeholder="Tell people a little about yourself..."></textarea><div class="settings-character-count"><span>Markdown and links supported soon</span><span><b id="aboutMeCount">0</b>/190</span></div></div>
+                        </section>
+                        <section class="settings-section"><h3>PRONOUNS</h3><div class="settings-field-card"><input type="text" id="editPronouns" maxlength="40" placeholder="Add your pronouns"></div></section>
+                        <section class="settings-section"><h3>PROFILE THEME</h3>
+                            <div class="settings-field-card settings-color-card"><div><strong>Accent Color</strong><p>Choose the highlight color used on your profile.</p></div><input type="color" id="editProfileColor" value="#a7b99b" aria-label="Profile accent color"></div>
+                        </section>
+                    </main>
+                    <aside class="settings-preview-column">
+                        <div class="settings-preview-heading">PROFILE PREVIEW</div>
+                        <div class="edit-profile-preview-card settings-live-preview" id="editProfilePreviewCard">
+                            <div class="edit-profile-preview-banner" id="editProfilePreviewBanner"></div>
+                            <div class="edit-profile-preview-content"><div class="edit-profile-preview-avatar" id="editProfilePreviewAvatar"></div><strong id="editProfilePreviewName">Your display name</strong><p class="settings-preview-username" id="settingsPreviewUsername">@username</p><div class="settings-preview-divider"></div><span class="settings-preview-about-label">ABOUT ME</span><p id="editProfilePreviewAbout">Your About Me will appear here.</p></div>
+                        </div>
+                        <p class="settings-preview-note">This is a preview of how your profile may appear to friends.</p>
+                    </aside>
                 </div>
             </div>
-
-            <div class="edit-profile-section-title">Profile Banner</div>
-            <div class="edit-profile-banner-preview" id="editProfileBannerPreview">
-                <span>Banner preview</span>
-            </div>
-            <div class="edit-profile-avatar-actions" style="margin-top:10px">
-                <button type="button" class="edit-profile-change-avatar"
-                        onclick="document.getElementById('bannerUpload').click()">
-                    Change Banner
-                </button>
-                <span class="edit-profile-hint">JPG, PNG or WEBP · Maximum 5 MB</span>
-            </div>
-            <input type="file" id="bannerUpload"
-                   accept="image/png,image/jpeg,image/webp" hidden>
-
-            <div class="edit-profile-section-title">Profile Information</div>
-            <label class="edit-profile-field">
-                <span>Display Name</span>
-                <input type="text" id="editDisplayName"
-                       maxlength="32" autocomplete="nickname"
-                       placeholder="Your display name">
-            </label>
-
-            <label class="edit-profile-field">
-                <span>Username</span>
-                <input type="text" id="editUsername" readonly>
-            </label>
-
-            <label class="edit-profile-field">
-                <span>About Me</span>
-                <textarea id="editAboutMe" maxlength="190"
-                          placeholder="Tell people a little about yourself..."></textarea>
-                <small><span id="aboutMeCount">0</span>/190 characters</small>
-            </label>
-
-            <label class="edit-profile-field">
-                <span>Pronouns</span>
-                <input type="text" id="editPronouns" maxlength="40"
-                       placeholder="e.g. they/them">
-            </label>
-
-            <div class="edit-profile-section-title">Profile Appearance</div>
-            <label class="edit-profile-field">
-                <span>Profile Accent Color</span>
-                <div class="edit-profile-inline">
-                    <span class="edit-profile-hint">Choose a color for your profile preview.</span>
-                    <input type="color" id="editProfileColor" value="#a7b99b"
-                           aria-label="Profile accent color">
-                </div>
-            </label>
-
-            <div class="edit-profile-preview-card" id="editProfilePreviewCard">
-                <div class="edit-profile-preview-banner" id="editProfilePreviewBanner"></div>
-                <div class="edit-profile-preview-content">
-                    <div class="edit-profile-preview-avatar" id="editProfilePreviewAvatar"></div>
-                    <strong id="editProfilePreviewName">Your display name</strong>
-                    <p id="editProfilePreviewAbout">Your About Me will appear here.</p>
-                </div>
-            </div>
+            <footer class="edit-profile-footer settings-savebar"><span class="settings-unsaved-hint">Make sure to save your changes.</span><div><button type="button" class="edit-profile-cancel" onclick="closeEditProfile()">Cancel</button><button type="button" class="edit-profile-save" id="saveEditProfileButton" onclick="saveEditProfile()">Save Changes</button></div></footer>
         </div>
-
-        <footer class="edit-profile-footer">
-            <button type="button" class="edit-profile-cancel"
-                    onclick="closeEditProfile()">Cancel</button>
-            <button type="button" class="edit-profile-save"
-                    id="saveEditProfileButton"
-                    onclick="saveEditProfile()">Save Changes</button>
-        </footer>
     </section>
 </div>
 
@@ -5538,6 +5575,7 @@ function updateEditProfilePreview() {
     const about = document.getElementById("editAboutMe").value.trim();
     const color = document.getElementById("editProfileColor").value;
     document.getElementById("editProfilePreviewName").textContent = name;
+    document.getElementById("settingsPreviewUsername").textContent = "@" + (document.getElementById("editUsername").value.replace(/^@/, "") || "username");
     document.getElementById("editProfilePreviewAbout").textContent =
         about || "Your About Me will appear here.";
     document.getElementById("aboutMeCount").textContent =
